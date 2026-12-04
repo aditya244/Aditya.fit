@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya Sinha — 1-on-1 Fitness Coaching</title>
+  <meta name="description" content="1-on-1 online fitness coaching for working professionals. No crash diets, no 2-hour workouts. Online coaching, live 1:1 sessions and group classes. 5 founding spots.">
+  <meta property="og:title" content="Aditya Sinha — 1-on-1 Fitness Coaching">
+  <meta property="og:description" content="Practical, sustainable fitness coaching built around your job and your life. Online coaching from ₹2,499/month. Free 20-min intro call.">
+  <meta property="og:url" content="https://aditya.fit">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #D85A30;
+      --accent-light: #FAECE7;
+      --accent-dark: #993C1D;
+      --text: #111111;
+      --text-muted: #555555;
+      --text-faint: #999999;
+      --border: #EEEEEE;
+      --surface: #F8F8F8;
+      --white: #FFFFFF;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: #EBEBEB;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--white);
+      min-height: 100vh;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 10;
+    }
+
+    .nav-brand {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text-faint);
+      text-decoration: none;
+    }
+
+    .nav-right:hover { color: var(--accent); }
+
+    .nav-right svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ── Hero — split two-column ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 320px;
+    }
+
+    .hero-left {
+      background: #FAF9F7;
+      padding: 2rem 1.25rem 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-right {
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0%;
+      display: block;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+      width: fit-content;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.875rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Buttons ── */
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+      width: fit-content;
+    }
+
+    .btn-wa:hover { opacity: 0.88; }
+
+    .btn-wa svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* ── Sections ── */
+    .section {
+      padding: 1.75rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    /* ── About — photo pair ── */
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .photo-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-wrap.front img { object-position: 50% 0%; }
+    .photo-wrap.back img  { object-position: 50% 0%; }
+
+    .photo-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .about-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      color: var(--text);
+    }
+
+    .about-role {
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-bottom: 0.7rem;
+    }
+
+    .about-bio {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ── Why work with me ── */
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 0.875rem 1rem;
+    }
+
+    .why-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .why-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .why-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Features ── */
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .feat {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .feat-icon {
+      font-size: 20px;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .feat-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .feat-desc {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.55;
+    }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; }
+
+    .faq-item { border-bottom: 1px solid var(--border); }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1rem 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: inherit;
+    }
+
+    .faq-q:hover { color: var(--accent); }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--text-faint);
+      transition: transform 0.2s;
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-a {
+      display: none;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      padding-bottom: 1rem;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── Closing CTA — dark two-column ── */
+    .closing {
+      background: #1A1A1A;
+      border-top: none;
+      padding: 2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .closing-star {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .closing-body { flex: 1; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(216, 90, 48, 0.2);
+      color: #F0896A;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.625rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .closing h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .closing-desc {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .closing-note {
+      font-size: 11px;
+      color: #555;
+      margin-top: 0.625rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    footer a { color: #bbb; text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    .footer-disclaimer {
+      font-size: 11px;
+      line-height: 1.6;
+      color: #bbb;
+      margin-top: 0.5rem;
+    }
+
+    /* ── Shared bits for new sections ── */
+    .section-intro {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .btn-wa.full { width: 100%; justify-content: center; }
+
+    .small-note {
+      font-size: 12px;
+      color: var(--text-faint);
+      line-height: 1.6;
+      margin-top: 0.75rem;
+    }
+
+    /* ── Pricing ── */
+    .starter {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 0.875rem 1rem;
+      text-decoration: none;
+      margin-bottom: 1rem;
+      transition: opacity 0.15s;
+    }
+
+    .starter:hover { opacity: 0.9; }
+
+    .starter-body { flex: 1; }
+
+    .starter-title { font-size: 14px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; }
+
+    .starter-desc { font-size: 12px; line-height: 1.5; opacity: 0.85; }
+
+    .starter-arrow { font-size: 18px; font-weight: 700; flex-shrink: 0; }
+
+    .plans {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.125rem 1rem;
+    }
+
+    .plan-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.625rem;
+    }
+
+    .plan-price {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .plan-price span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-faint);
+      letter-spacing: 0;
+    }
+
+    .plan-alt {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 0.375rem;
+      line-height: 1.5;
+    }
+
+    .plan-alt strong { color: var(--accent-dark); }
+
+    .plan-list {
+      list-style: none;
+      margin: 0.875rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .plan-list li {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding-left: 1.375rem;
+      position: relative;
+    }
+
+    .plan-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── Info list (live sessions, NRI) ── */
+    .info-list { display: flex; flex-direction: column; gap: 8px; }
+
+    /* ── Health check (PAR-Q) ── */
+    .disclaimer {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--accent-dark);
+      margin-bottom: 1rem;
+    }
+
+    .parq { display: flex; flex-direction: column; gap: 8px; }
+
+    .parq-q {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      border: none;
+    }
+
+    .parq-q legend {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+      float: left;
+      width: 100%;
+      margin-bottom: 0.5rem;
+    }
+
+    .parq-opts { clear: both; display: flex; gap: 8px; }
+
+    .parq-opts label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .parq-opts input { accent-color: var(--accent); }
+
+    .parq-opts label:has(input:checked) {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-light);
+    }
+
+    .parq-result {
+      font-size: 13px;
+      line-height: 1.65;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .parq-result.flag { background: var(--accent-light); color: var(--accent-dark); }
+
+    .parq-submit {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      margin-top: 0.25rem;
+    }
+
+    /* ── Testimonials ── */
+    .testimonials { display: flex; flex-direction: column; gap: 10px; }
+
+    .testimonial {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .testimonial-quote {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 0.625rem;
+    }
+
+    .testimonial-name { font-size: 13px; font-weight: 700; color: var(--text); }
+
+    .testimonial-detail { font-size: 12px; color: var(--text-faint); margin-top: 2px; }
+
+    /* ── Mobile ── */
+    @media (max-width: 480px) {
+      .hero { grid-template-columns: 1fr; }
+
+      .hero-right {
+        order: -1;
+        aspect-ratio: 5 / 3;
+        height: auto;
+      }
+
+      .hero-right img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+      }
+
+      h1 { font-size: 22px; }
+
+      .hero-left { padding: 1.5rem; }
+
+      .closing { flex-direction: column; align-items: flex-start; gap: 1rem; }
+
+      .features { grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+
+    @media (max-width: 360px) {
+      .features { grid-template-columns: 1fr; }
+      .photo-pair { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<!-- WhatsApp icon, reused by every button via <use href="#wa-icon"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</svg>
+<div class="page">
+
+  <!-- Nav -->
+  <nav>
+    <a class="nav-brand" href="#">Aditya Sinha</a>
+    <a class="nav-right" href="https://instagram.com/get_fitwithadi" target="_blank" rel="noopener">
+      <!-- Instagram icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4.5"/>
+        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+      </svg>
+      @get_fitwithadi
+    </a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        5 founding spots
+      </div>
+      <h1>1-on-1 fitness coaching for busy individuals.</h1>
+      <p class="hero-sub">If you are a busy professional, house wife or someone who is often travelling and find it difficult to focus on your fitness. No problem, train with us. You will have a personalised plan for the gym or home workouts, frequent check-ins, and hands-on form guidance, built around your busy schedule and your life.</p>
+      <a class="btn-wa" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Chat with me on WhatsApp
+      </a>
+    </div>
+    <div class="hero-right">
+      <img src="hero.png" alt="Aditya Sinha fitness coach" loading="eager">
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="section">
+    <p class="section-label">About me</p>
+    <div class="photo-pair">
+      <div class="photo-wrap front">
+        <img src="about-front.jpg" alt="Aditya — front">
+        <span class="photo-tag">Front</span>
+      </div>
+      <div class="photo-wrap back">
+        <img src="about-back.png" alt="Aditya — back">
+        <span class="photo-tag">Back</span>
+      </div>
+    </div>
+    <p class="about-name">Aditya Sinha</p>
+    <p class="about-role">7+ years of lifting · Online fitness coach</p>
+    <p class="about-bio">I've been where you are — long work days, no energy, not knowing where to start. Over 7+ years of lifting, I've figured out what actually works for people with busy lives. No gimmicky shortcuts, no crash diets. Just a sustainable approach that fits around your schedule. I coach the way I'd want to be coached — hands-on, responsive, and honest.</p>
+  </div>
+
+  <!-- Why work with me -->
+  <div class="section">
+    <p class="section-label">Why work with me</p>
+    <div class="why-list">
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">💼</span>
+        <div>
+          <p class="why-title">I have a full-time job too</p>
+          <p class="why-desc">I understand busy schedules and limited energy. My programmes are designed for real life, not ideal conditions.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">📈</span>
+        <div>
+          <p class="why-title">7+ years of lifting</p>
+          <p class="why-desc">Built my physique naturally through consistency, discipline and smart training — no shortcuts.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">🎯</span>
+        <div>
+          <p class="why-title">I coach for adherence, not perfection</p>
+          <p class="why-desc">The best plan is the one you can actually stick to. I build around your life, not the other way around.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What you get -->
+  <div class="section">
+    <p class="section-label">What you get</p>
+    <div class="features">
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">🏋️</span>
+        <p class="feat-title">Custom workout plan</p>
+        <p class="feat-desc">Built around your busy schedule and whatever equipment access you have. No gym, no problem!</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">🥗</span>
+        <p class="feat-title">Nutrition guidance</p>
+        <p class="feat-desc">A balanced and sustainable framework — no rigid diets, no gimmicky shortcuts</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">💬</span>
+        <p class="feat-title">Weekly check-ins</p>
+        <p class="feat-desc">A structured check-in every week on WhatsApp to review progress and adjust your plan</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">🎥</span>
+        <p class="feat-title">Form feedback</p>
+        <p class="feat-desc">Frequent review of your workout form and posture. Send me a clip, I'll fix your technique</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">▶️</span>
+        <p class="feat-title">Exercise reference videos</p>
+        <p class="feat-desc">A guide for every movement in your plan. New to gym? No worries, we will figure out together.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">🔧</span>
+        <p class="feat-title">Plan adjustments</p>
+        <p class="feat-desc">Regular plan updates depending on your progress and commitments.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">💬</span>
+        <p class="feat-title">WhatsApp support</p>
+        <p class="feat-desc">Message me anytime with questions. I'll get back to you same day.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">📋</span>
+        <p class="feat-title">Progress tracking</p>
+        <p class="feat-desc">We monitor your weight and performance week on week so you can see exactly how far you've come.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing -->
+  <div class="section" id="pricing">
+    <p class="section-label">Plans &amp; pricing</p>
+    <div class="pill">
+      <span class="pill-dot"></span>
+      Founding member offer: 40% off for the first 5 clients
+    </div>
+
+    <a class="starter" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20the%202-week%20Starter%20Batch%20%28%E2%82%B9199%29" target="_blank" rel="noopener">
+      <div class="starter-body">
+        <p class="starter-title">2-week Starter Batch: ₹199</p>
+        <p class="starter-desc">Not sure yet? Try two weeks first. Tap to join on WhatsApp.</p>
+      </div>
+      <span class="starter-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <div class="plans">
+      <div class="plan">
+        <p class="plan-name">Online Coaching</p>
+        <p class="plan-price">₹2,499 <span>/ month</span></p>
+        <p class="plan-alt">or <strong>₹6,999 for 3 months</strong></p>
+        <ul class="plan-list">
+          <li>Custom workout plan</li>
+          <li>Flexible nutrition guidance</li>
+          <li>Form feedback on your videos</li>
+          <li>WhatsApp support</li>
+          <li>Weekly check-in</li>
+        </ul>
+        <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Online%20Coaching" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+          Ask about Online Coaching
+        </a>
+      </div>
+
+      <div class="plan">
+        <p class="plan-name">Live 1:1 Video Sessions</p>
+        <p class="plan-price">₹5,000 <span>/ 12 sessions</span></p>
+        <p class="plan-alt"><strong>10 + 2 free</strong> · or 8 sessions for ₹3,500</p>
+        <ul class="plan-list">
+          <li>45-minute sessions on Google Meet</li>
+          <li>Train at your gym or at home</li>
+          <li>Live form correction while you train</li>
+        </ul>
+        <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Live%201%3A1%20Video%20Sessions" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+          Ask about 1:1 Sessions
+        </a>
+      </div>
+
+      <div class="plan">
+        <p class="plan-name">Group Class (Live)</p>
+        <p class="plan-price">₹1,499 <span>/ month</span></p>
+        <ul class="plan-list">
+          <li>Live on Zoom</li>
+          <li>3 sessions a week</li>
+          <li>Max 10 people per batch</li>
+        </ul>
+        <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20the%20Group%20Class" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+          Ask about the Group Class
+        </a>
+      </div>
+    </div>
+    <p class="small-note">All times are in IST. International clients: see below.</p>
+  </div>
+
+  <!-- How live sessions work -->
+  <div class="section">
+    <p class="section-label">How live sessions work</p>
+    <div class="info-list">
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">🕕</span>
+        <div>
+          <p class="why-title">Available slots</p>
+          <!-- TODO: confirm slot times -->
+          <p class="why-desc">6–7 AM and 8–9 PM IST.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">📅</span>
+        <div>
+          <p class="why-title">Rescheduling</p>
+          <p class="why-desc">Give at least 24 hours' notice to reschedule. Missed sessions are not carried forward.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">⏳</span>
+        <div>
+          <p class="why-title">Pack validity</p>
+          <p class="why-desc">Session packs are valid for 30 days from your first session.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- International / NRI -->
+  <div class="section" id="international">
+    <p class="section-label">International / NRI</p>
+    <h2 class="section-title">Coaching for Indians abroad</h2>
+    <p class="section-intro">Living abroad shouldn't mean giving up the food you grew up on. Your diet plan is built around Indian food (dal, roti, rice), adjusted to what you can actually buy where you live.</p>
+    <div class="info-list">
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">🌍</span>
+        <div>
+          <!-- TODO: settle on one price within $59–79 -->
+          <p class="why-title">Online Coaching: $59–79 / month</p>
+          <p class="why-desc">The same coaching as in India: custom workout plan, nutrition guidance, form feedback, WhatsApp support and a weekly check-in.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">🕰️</span>
+        <div>
+          <p class="why-title">Live sessions suit Gulf time zones best</p>
+          <p class="why-desc">Session times are in IST, which works well for the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. Further away? Online Coaching works in any time zone.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">💳</span>
+        <div>
+          <p class="why-title">International payments accepted</p>
+          <p class="why-desc">All times are listed in IST. You can pay from abroad. See "How does payment work?" below.</p>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:1rem">
+      <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20coaching%20for%20Indians%20abroad" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+        Ask about international coaching
+      </a>
+    </p>
+  </div>
+
+  <!-- Before you start: health check -->
+  <div class="section" id="before-you-start">
+    <p class="section-label">Before you start</p>
+    <h2 class="section-title">A quick health check</h2>
+    <p class="disclaimer"><strong>Not a substitute for medical advice.</strong> If you have an injury, heart condition, or are pregnant, get clearance from your doctor first.</p>
+    <p class="section-intro">Before your first session, please answer these 8 yes/no questions. Your answers are sent to me on WhatsApp and are only used to plan your training safely.</p>
+    <form class="parq" id="parq">
+      <fieldset class="parq-q"><legend>1. Has a doctor ever said you have a heart condition or high blood pressure?</legend>
+        <div class="parq-opts"><label><input type="radio" name="q1" value="Yes" required> Yes</label><label><input type="radio" name="q1" value="No"> No</label></div></fieldset>
+      <fieldset class="parq-q"><legend>2. Do you feel chest pain at rest, during daily activities or during exercise?</legend>
+        <div class="parq-opts"><label><input type="radio" name="q2" value="Yes" required> Yes</label><label><input type="radio" name="q2" value="No"> No</label></div></fieldset>
+      <fieldset class="parq-q"><legend>3. In the last 12 months, have you lost your balance because of dizziness, or lost consciousness?</legend>
+        <div class="parq-opts"><label><input type="radio" name="q3" value="Yes" required> Yes</label><label><input type="radio" name="q3" value="No"> No</label></div></fieldset>
+      <fieldset class="parq-q"><legend>4. Have you been diagnosed with any other chronic medical condition (e.g. diabetes, asthma, thyroid)?</legend>
+        <div class="parq-opts"><label><input type="radio" name="q4" value="Yes" required> Yes</label><label><input type="radio" name="q4" value="No"> No</label></div></fieldset>
+      <fieldset class="parq-q"><legend>5. Do you currently take prescribed medication for a chronic condition?</legend>
+        <div class="parq-opts"><label><input type="radio" name="q5" value="Yes" required> Yes</label><label><input type="radio" name="q5" value="No"> No</label></div></fieldset>
+      <fieldset class="parq-q"><legend>6. In the last 12 months, have you had a bone, joint or muscle injury that exercise could make worse?</legend>
+        <div class="parq-opts"><label><input type="radio" name="q6" value="Yes" required> Yes</label><label><input type="radio" name="q6" value="No"> No</label></div></fieldset>
+      <fieldset class="parq-q"><legend>7. Has a doctor ever said you should only exercise under medical supervision?</legend>
+        <div class="parq-opts"><label><input type="radio" name="q7" value="Yes" required> Yes</label><label><input type="radio" name="q7" value="No"> No</label></div></fieldset>
+      <fieldset class="parq-q"><legend>8. Are you pregnant, or have you given birth in the last 6 months?</legend>
+        <div class="parq-opts"><label><input type="radio" name="q8" value="Yes" required> Yes</label><label><input type="radio" name="q8" value="No"> No</label></div></fieldset>
+      <p class="parq-result" id="parq-result" hidden></p>
+      <button type="submit" class="btn-wa full parq-submit">
+        <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+        Send my answers on WhatsApp
+      </button>
+    </form>
+  </div>
+
+  <!-- Testimonials: hidden until TESTIMONIALS (in the script at the bottom) has entries -->
+  <div class="section" id="testimonials" hidden>
+    <p class="section-label">What clients say</p>
+    <div class="testimonials" id="testimonials-list"></div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section" id="faq">
+    <p class="section-label">Common questions</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          I'm a complete beginner. Will that be a problem?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">Not at all. Every exercise comes with a reference video. In your first two weeks, record a short clip of each new movement and send it to me. I'll send back specific feedback on your form.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Should I train at home or at a gym?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">Either works. I build your plan around where you'll actually train: a full gym, a home setup, or just bodyweight. Live 1:1 sessions work the same way, so you can join from your gym or from home.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What equipment do I need?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">For Online Coaching and 1:1 sessions, none in particular. The plan uses whatever you have. For the Group Class, you need a mat and enough space to move. I'll tell you in advance if a session uses dumbbells or bands. For any live session, use a phone or laptop placed so I can see your whole body.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          How do the check-ins work?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">Once a week I'll send you 5 quick questions on WhatsApp: weight, workouts done, energy, one win, one struggle. It takes about 3 minutes. I review your answers and adjust your plan for the next week.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          How big are the group classes?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">A maximum of 10 people per batch, so I can still watch everyone's form and correct it during the class. Classes run live on Zoom, 3 times a week.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          How much does it cost?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">Online Coaching is ₹2,499/month or ₹6,999 for 3 months. Live 1:1 sessions are ₹5,000 for 12 or ₹3,500 for 8. The Group Class is ₹1,499/month. See <a href="#pricing" style="color:var(--accent)">Plans &amp; pricing</a> for details, including the founding member offer and the ₹199 Starter Batch.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          How does payment work?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">In India, you pay by UPI. International clients can pay by PayPal or Razorpay. I'll share the payment details on WhatsApp once we've agreed on a plan.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          I live outside India. What about time zones?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">All session times are in IST. Live sessions suit Gulf time zones best (UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain). If you're further away, Online Coaching works in any time zone: you train when it suits you, and we stay in touch on WhatsApp.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is there a minimum commitment?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">No. Monthly plans run month to month. The 3-month Online Coaching plan is optional and simply costs less. Session packs are valid for 30 days.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What happens to my progress photos and data?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">Your progress photos and data are only used to coach you, and are never shared without your written consent.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          When can I start?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">As soon as we've had a quick 20-minute intro call and you've filled in the health check above. Message me on WhatsApp and we'll find a time.</p>
+      </div>
+      <!-- TODO: refund/cancellation policy. Fill in your terms and uncomment.
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What is your refund and cancellation policy?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">[your terms]</p>
+      </div>
+      -->
+    </div>
+  </div>
+
+  <!-- Closing CTA -->
+  <div class="closing">
+    <div class="closing-star" aria-hidden="true">⭐</div>
+    <div class="closing-body">
+      <span class="badge">Founding member offer</span>
+      <h2>5 founding spots. 40% off.</h2>
+      <p class="closing-desc">We'll kick off with a free 20-minute intro call — no commitment, just a conversation about where you are and what you're after.</p>
+      <a class="btn-wa" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Message me on WhatsApp
+      </a>
+      <p class="closing-note">Usually responds within a few hours</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <a href="https://instagram.com/get_fitwithadi" target="_blank" rel="noopener">@get_fitwithadi</a>
+    &nbsp;·&nbsp;
+    aditya.fit
+    &nbsp;·&nbsp;
+    <a href="#faq">Policies &amp; FAQ</a>
+    <p class="footer-disclaimer">Not a substitute for medical advice. If you have an injury, heart condition, or are pregnant, get clearance from your doctor first.</p>
+  </footer>
+
+</div>
+<script>
+  const WHATSAPP_NUMBER = '918510835602';
+
+  /* ── Testimonials ──
+     Add real testimonials only. The section stays hidden while this list is empty.
+     Example: { name: 'Rahul S.', detail: 'Online Coaching · 3 months', quote: '...' } */
+  const TESTIMONIALS = [];
+
+  if (TESTIMONIALS.length) {
+    const list = document.getElementById('testimonials-list');
+    TESTIMONIALS.forEach(t => {
+      const card = document.createElement('figure');
+      card.className = 'testimonial';
+      const quote = document.createElement('blockquote');
+      quote.className = 'testimonial-quote';
+      quote.textContent = '“' + t.quote + '”';
+      const cap = document.createElement('figcaption');
+      const name = document.createElement('p');
+      name.className = 'testimonial-name';
+      name.textContent = t.name;
+      cap.appendChild(name);
+      if (t.detail) {
+        const detail = document.createElement('p');
+        detail.className = 'testimonial-detail';
+        detail.textContent = t.detail;
+        cap.appendChild(detail);
+      }
+      card.append(quote, cap);
+      list.appendChild(card);
+    });
+    document.getElementById('testimonials').hidden = false;
+  }
+
+  /* ── Health check (PAR-Q style) → WhatsApp ── */
+  const parq = document.getElementById('parq');
+  parq.addEventListener('submit', e => {
+    e.preventDefault();
+    const result = document.getElementById('parq-result');
+    const lines = [];
+    let anyYes = false;
+    parq.querySelectorAll('fieldset').forEach((fs, i) => {
+      const picked = fs.querySelector('input:checked');
+      const answer = picked ? picked.value : '-';
+      if (answer === 'Yes') anyYes = true;
+      const q = fs.querySelector('legend').textContent.replace(/^\d+\.\s*/, '');
+      lines.push((i + 1) + '. ' + q + ' ' + answer);
+    });
+    result.hidden = false;
+    result.classList.toggle('flag', anyYes);
+    result.textContent = anyYes
+      ? 'You answered "Yes" to at least one question. Please get clearance from your doctor before we start. Send me your answers anyway and we will plan around it.'
+      : 'Thanks, all clear. Send me your answers and we can get started.';
+    const msg = "Hi Aditya, here is my health check (before you start):\n\n" + lines.join('\n') +
+      (anyYes ? '\n\nI answered Yes to at least one question.' : '');
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+</body>
+</html>
