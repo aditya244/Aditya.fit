@@ -1157,9 +1157,26 @@
     }
   </style>
   <script>
-    /* Vercel Web Analytics privacy filter (runs before every event is sent):
+    /* Traffic source (?src=...), resolved once and shared by analytics and the
+       WhatsApp messages. Any value is accepted, sanitised to lowercase letters,
+       numbers and hyphens, max 30 characters. Kept in sessionStorage so it
+       survives scrolling, reloads and navigation within the visit. A new valid
+       ?src= replaces the saved one. */
+    window.TRAFFIC_SOURCE = (function () {
+      var clean = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30); };
+      try {
+        var fromUrl = clean(new URLSearchParams(location.search).get('src'));
+        if (fromUrl) sessionStorage.setItem('wa-src', fromUrl);
+        return clean(sessionStorage.getItem('wa-src')) || null;
+      } catch (e) {
+        return clean(new URLSearchParams(location.search).get('src')) || null;
+      }
+    })();
+
+    /* Vercel Web Analytics filter (runs before every event is sent):
        - never record wa.me / WhatsApp URLs or their prefilled text
-       - keep only ?src= in page URLs, so no form value or other query data is recorded
+       - drop every query parameter, then add the sanitised source as
+         ?src=...&utm_source=... so visits can be counted per source
        Form field values are never put in a URL and never sent to analytics. */
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     window.va('beforeSend', function (event) {
@@ -1167,8 +1184,8 @@
         if (/wa\.me|whatsapp/i.test(event.url)) return null;
         var url = new URL(event.url);
         if (url.hostname !== location.hostname) return null;
-        var src = url.searchParams.get('src');
-        url.search = src ? '?src=' + encodeURIComponent(src) : '';
+        var src = window.TRAFFIC_SOURCE;
+        url.search = src ? '?src=' + src + '&utm_source=' + src : '';
         url.hash = '';
         return Object.assign({}, event, { url: url.toString() });
       } catch (e) {
@@ -1817,24 +1834,24 @@
     else input.removeAttribute('aria-invalid');
   }
 
-  /* ── Traffic source ──
-     Share links like aditya.fit/?src=ig add "(saw your Instagram post)" to the
-     enquiry message. Unknown or missing src adds nothing. Remembered for the visit. */
+  /* ── Traffic source in the WhatsApp message ──
+     window.TRAFFIC_SOURCE is resolved and sanitised in <head>.
+     Known sources get friendly text, e.g. ?src=ig → "(via your Instagram ad)".
+     Any other value is passed on as a reference, e.g. ?src=rahul → "(ref: rahul)". */
   const SOURCES = {
-    society: 'society post',
-    ig: 'Instagram post',
-    li: 'LinkedIn post',
+    society: 'your post in the society group',
+    ig: 'your Instagram ad',
+    li: 'your LinkedIn post',
+    friend: "a friend's referral",
   };
 
-  function currentSource() {
-    try {
-      const src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
-      if (SOURCES[src]) { sessionStorage.setItem('wa-src', src); return src; }
-      const saved = sessionStorage.getItem('wa-src');
-      return SOURCES[saved] ? saved : null;
-    } catch (e) { return null; }
+  function sourceNote() {
+    const src = window.TRAFFIC_SOURCE;
+    if (!src) return '';
+    return Object.prototype.hasOwnProperty.call(SOURCES, src)
+      ? ' (via ' + SOURCES[src] + ')'
+      : ' (ref: ' + src + ')';
   }
-  const SOURCE = currentSource();
 
   /* ── Enquiry pop-up ──
      Every button with data-enquiry="{context}" opens this before WhatsApp.
@@ -1912,7 +1929,7 @@
       const goals = chips.filter(ch => ch.getAttribute('aria-pressed') === 'true').map(ch => ch.dataset.goal);
       saveIntro({ name, goals });
       let msg = "Hi Aditya, I'm " + name + ". I'm interested in " + context +
-        (SOURCE ? ' (saw your ' + SOURCES[SOURCE] + ')' : '') + '.';
+        sourceNote() + '.';
       if (goals.length) msg += ' Goals: ' + goals.join(', ') + '.';
       openWhatsApp(msg);
       close();
