@@ -586,6 +586,14 @@
       line-height: 1;
     }
 
+    .sb-note {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-top: -0.5rem;
+      max-width: 46ch;
+    }
+
     .sb-price-was {
       font-size: 20px;
       font-weight: 600;
@@ -1238,13 +1246,14 @@
   <div class="section" id="starter-batch" data-needs="starterBatch">
     <div class="sb">
       <div class="sb-main">
-        <p class="pill"><span class="pill-dot"></span>Limited · Year-end only</p>
+        <p class="pill"><span class="pill-dot"></span>Introductory batch · Year-end only</p>
         <h2 class="sb-title"><span data-cfg="starterBatch.name">Year-End Starter Batch</span>: <span data-cfg="starterBatch.classes">10</span> Live Classes for <span data-cfg="starterBatch.price" data-format="inr">₹299</span></h2>
-        <p class="sb-sub">Two weeks of live group workouts on Zoom. Beginner-friendly, no gym needed, done from home. All you need is a yoga mat and the Zoom app on your phone.</p>
+        <p class="sb-sub">Two weeks of live group workouts on Google Meet. Beginner-friendly, no gym needed, done from home. All you need is a yoga mat and the Google Meet app on your phone.</p>
         <p class="sb-price">
           <span class="sb-price-now" data-cfg="starterBatch.price" data-format="inr">₹299</span>
           <s class="sb-price-was" data-cfg="starterBatch.strikePrice">₹1,600+</s>
         </p>
+        <p class="sb-note">An introductory batch at a token fee, so you can experience how I coach before committing to anything long-term.</p>
       </div>
       <div class="sb-side">
         <ul class="plan-list sb-list">
@@ -1257,7 +1266,7 @@
         <div class="sb-needs">
           <span class="sb-needs-label">What you need</span>
           <span class="sb-need"><span aria-hidden="true">🧘</span> Yoga mat</span>
-          <span class="sb-need"><span aria-hidden="true">📱</span> Phone with Zoom</span>
+          <span class="sb-need"><span aria-hidden="true">📱</span> Phone with Google Meet</span>
         </div>
         <p class="sb-spots">Spots left: <span data-cfg="starterBatch.spotsLeft">25</span>/<span data-cfg="starterBatch.cap">25</span></p>
         <a class="btn-wa full" id="sb-cta" data-enquiry="starterBatch" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%20want%20to%20join%20the%20Year-End%20Starter%20Batch" target="_blank" rel="noopener">
@@ -1326,6 +1335,7 @@
   <!-- What you get -->
   <div class="section" id="what-you-get">
     <p class="section-label">What you get</p>
+    <p class="section-intro">Included in Online Coaching and Live 1:1</p>
     <div class="features">
       <div class="feat">
         <span class="feat-icon" aria-hidden="true">🏋️</span>
@@ -1408,7 +1418,7 @@
         <p class="plan-alt"><strong>10 + 2 free</strong> · or 8 sessions for ₹3,500</p>
         <p class="plan-alt"><strong>Everything in Online Coaching, plus:</strong></p>
         <ul class="plan-list">
-          <li>12 live 1:1 sessions per month (45 minutes each) on Google Meet/Zoom</li>
+          <li>12 live 1:1 sessions (or 8 with the smaller pack), 45 minutes each, on Google Meet</li>
           <li>Train with me live at your gym or at home</li>
           <li>Real-time form correction during every session</li>
           <li>Personalised plan for the days between sessions</li>
@@ -1438,14 +1448,14 @@
         <p class="plan-tag">Small group · Max <span data-cfg="groupClass.cap">10</span> per batch</p>
         <p class="plan-name">Group Class</p>
         <p class="plan-price"><span class="plan-price-num" data-cfg="groupClass.price" data-format="inr">₹1,999</span> <span>/ month</span></p>
-        <p class="plan-offer" data-needs="foundingOffer"><strong>Founding offer:</strong> <strong data-if="foundingOffer.firstMonthOnly">First month only</strong> <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> for the first <span data-cfg="foundingOffer.spots">5</span> starter batch members who enroll by <span data-cfg="foundingOffer.deadline">2 January</span>.<span data-if="foundingOffer.firstMonthOnly"> Regular <span data-cfg="foundingOffer.regularPrice" data-format="inr">₹1,999</span>/month from month 2.</span></p>
+        <p class="plan-offer" data-needs="foundingOffer"><strong>Founding price:</strong> <strong data-if="foundingOffer.firstMonthOnly">First month only</strong> <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> for the first <span data-cfg="foundingOffer.spots">5</span> starter batch members who enroll by <span data-cfg="foundingOffer.deadline">2 January</span>.<span data-if="foundingOffer.firstMonthOnly"> Regular <span data-cfg="foundingOffer.regularPrice" data-format="inr">₹1,999</span>/month from month 2.</span></p>
         <p class="plan-alt">Limited to <span data-cfg="groupClass.cap">10</span> members per batch, so every person gets individual attention and form corrections.</p>
         <ul class="plan-list">
-          <li><span data-cfg="groupClass.perWeek">3</span> live classes a week on Zoom</li>
+          <li><span data-cfg="groupClass.perWeek">3</span> live classes a week on Google Meet</li>
           <li><span data-cfg="groupClass.duration">45 minutes</span> per session</li>
           <li>Max <span data-cfg="groupClass.cap">10</span> members per batch</li>
           <li>Live form corrections for each member</li>
-          <li>Beginner-friendly, done from home (yoga mat + Zoom app)</li>
+          <li>Beginner-friendly, done from home (yoga mat + Google Meet app)</li>
           <li>WhatsApp group for updates and accountability</li>
         </ul>
         <div class="plan-foot">
@@ -1599,7 +1609,7 @@
           What's the difference between Online Coaching and Live 1:1 Sessions?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">With Online Coaching, you train on your own with a personalised plan, and I support you with form feedback on your videos, video call check-ins every 2 weeks and WhatsApp support. Live 1:1 Video Sessions include everything in Online Coaching, plus 45-minute sessions where you train live with me on Google Meet or Zoom, with real-time form correction, priority WhatsApp replies and a monthly progress review.</p>
+        <p class="faq-a">With Online Coaching, you train on your own with a personalised plan, and I support you with form feedback on your videos, video call check-ins every 2 weeks and WhatsApp support. Live 1:1 Video Sessions include everything in Online Coaching, plus 45-minute sessions where you train live with me on Google Meet, with real-time form correction, priority WhatsApp replies and a monthly progress review.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
@@ -1647,8 +1657,9 @@
         <span class="why-icon" aria-hidden="true">↩️</span>
         <div>
           <p class="why-title">Refund &amp; cancellation</p>
-          <!-- TODO: add your refund terms here, e.g. <p class="why-desc">[your refund terms]</p> -->
-          <p class="why-desc">Rescheduling a live session needs 24 hours' notice. Missed sessions are not carried forward.</p>
+          <p class="why-desc"><strong>Starter Batch:</strong> the <span data-cfg="starterBatch.price" data-format="inr">₹299</span> fee is non-refundable.</p>
+          <p class="why-desc"><strong>Monthly plans:</strong> fees are non-refundable once the month has started. You can stop anytime before your next month begins.</p>
+          <p class="why-desc"><strong>Live sessions:</strong> rescheduling needs 24 hours' notice. Missed sessions are not carried forward. If I need to cancel a session, it will be rescheduled or credited.</p>
         </div>
       </div>
       <div class="why-item">
