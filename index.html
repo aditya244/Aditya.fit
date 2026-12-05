@@ -689,8 +689,16 @@
       font-size: 12px;
       line-height: 1.55;
       color: var(--text-faint);
-      margin-top: 0.75rem;
     }
+
+    /* Notes + CTA: notes directly above the button, 16px apart (gap) */
+    .plan-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .plan-foot .plan-note + .plan-note { margin-top: -8px; }
 
     .plan-note svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
 
@@ -969,8 +977,10 @@
         gap: 16px;
         align-items: stretch;
       }
+      /* Equal-height cards (grid stretch); footer pinned to the bottom so the
+         CTA buttons line up across cards, with or without notes. */
       .plan { display: flex; flex-direction: column; padding: 1.5rem; }
-      .plan-list { flex: 1; }
+      .plan-foot { margin-top: auto; }
 
       .parq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       .parq-result, .parq-submit { grid-column: 1 / -1; }
@@ -1209,14 +1219,16 @@
           <li>WhatsApp support with same-day replies</li>
           <li>Plan adjustments based on your progress</li>
         </ul>
-        <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Online%20Coaching" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#wa-icon"/></svg>
-          Start Online Coaching
-        </a>
-        <p class="plan-note">
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
-          <span>Training at home without a gym? You'll need a few inexpensive basics, like a yoga mat and resistance bands. I'll tell you exactly what to get when you join.</span>
-        </p>
+        <div class="plan-foot">
+          <p class="plan-note">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+            <span>Training at home without a gym? You'll need a few inexpensive basics, like a yoga mat and resistance bands. I'll tell you exactly what to get when you join.</span>
+          </p>
+          <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Online%20Coaching" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+            Start Online Coaching
+          </a>
+        </div>
       </div>
 
       <div class="plan">
@@ -1236,18 +1248,20 @@
           <li>Direct WhatsApp access to me for any doubt or query, with priority replies</li>
           <li>Monthly progress review (weight, measurements, strength)</li>
         </ul>
-        <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Live%201%3A1%20Video%20Sessions" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#wa-icon"/></svg>
-          Book Live 1:1 Sessions
-        </a>
-        <p class="plan-note">
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
-          <span>Session packs are valid for 30 days. Rescheduling needs 24 hours' notice.</span>
-        </p>
-        <p class="plan-note">
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
-          <span>Training at home without a gym? You'll need a few inexpensive basics, like a yoga mat and resistance bands. I'll tell you exactly what to get when you join.</span>
-        </p>
+        <div class="plan-foot">
+          <p class="plan-note">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+            <span>Session packs are valid for 30 days. Rescheduling needs 24 hours' notice.</span>
+          </p>
+          <p class="plan-note">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+            <span>Training at home without a gym? You'll need a few inexpensive basics, like a yoga mat and resistance bands. I'll tell you exactly what to get when you join.</span>
+          </p>
+          <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Live%201%3A1%20Video%20Sessions" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+            Book Live 1:1 Sessions
+          </a>
+        </div>
       </div>
 
       <div class="plan" id="group-class">
@@ -1264,10 +1278,12 @@
           <li>Beginner-friendly, done from home (yoga mat + Zoom app)</li>
           <li>WhatsApp group for updates and accountability</li>
         </ul>
-        <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27d%20like%20to%20join%20the%20monthly%20Group%20Class" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#wa-icon"/></svg>
-          Join the Group Class
-        </a>
+        <div class="plan-foot">
+          <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27d%20like%20to%20join%20the%20monthly%20Group%20Class" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+            Join the Group Class
+          </a>
+        </div>
       </div>
     </div>
     <p class="small-note">All times are in IST.</p>
@@ -1317,15 +1333,8 @@
       <div class="why-item">
         <span class="why-icon" aria-hidden="true">🕰️</span>
         <div>
-          <p class="why-title">Best for Gulf time zones</p>
-          <p class="why-desc">Live sessions are best suited to Gulf time zones (UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain). All times are in IST.</p>
-        </div>
-      </div>
-      <div class="why-item">
-        <span class="why-icon" aria-hidden="true">💳</span>
-        <div>
-          <p class="why-title">International payments</p>
-          <p class="why-desc">International payments are accepted.</p>
+          <p class="why-title">Fits your time zone</p>
+          <p class="why-desc">Wherever you are, session times are worked out with you to fit your time zone.</p>
         </div>
       </div>
     </div>
@@ -1446,7 +1455,7 @@
           How does payment work?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">In India, you pay by UPI. If you live outside India, international payments are accepted. I'll share the payment details on WhatsApp once you've picked a plan.</p>
+        <p class="faq-a">UPI or bank transfer. Payment details are shared on WhatsApp once you join.</p>
       </div>
     </div>
   </div>
