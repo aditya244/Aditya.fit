@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aditya Sinha — 1-on-1 Fitness Coaching</title>
-  <meta name="description" content="1-on-1 online fitness coaching for working professionals. No crash diets, no 2-hour workouts. Online coaching, live 1:1 sessions and group classes. 5 founding spots.">
+  <meta name="description" content="1-on-1 online fitness coaching for working professionals. No crash diets, no 2-hour workouts. Online coaching, live 1:1 sessions and group classes.">
   <meta property="og:title" content="Aditya Sinha — 1-on-1 Fitness Coaching">
   <meta property="og:description" content="Practical, sustainable fitness coaching built around your job and your life. Online coaching from ₹2,499/month. Free 20-min intro call.">
   <meta property="og:url" content="https://aditya.fit">
@@ -488,32 +488,157 @@
       margin-top: 0.75rem;
     }
 
-    /* ── Pricing ── */
-    .starter {
+    /* ── Announcement bar ── */
+    .announce {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       background: var(--accent);
       color: var(--white);
-      border-radius: 12px;
-      padding: 0.875rem 1rem;
-      text-decoration: none;
-      margin-bottom: 1rem;
-      transition: opacity 0.15s;
+      padding: 0 var(--gutter);
     }
 
-    .starter:hover { opacity: 0.9; }
+    .announce-link {
+      flex: 1;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      padding: 9px 0;
+      text-align: center;
+    }
 
-    .plan .starter { margin: 0.75rem 0 0; }
+    .announce-link:hover { text-decoration: underline; }
 
-    .starter-body { flex: 1; }
+    .announce-close {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 22px;
+      line-height: 1;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      opacity: 0.85;
+    }
 
-    .starter-title { font-size: 14px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; }
+    .announce-close:hover { opacity: 1; }
 
-    .starter-desc { font-size: 12px; line-height: 1.5; opacity: 0.85; }
+    [data-hidden] { display: none !important; }
 
-    .starter-arrow { font-size: 18px; font-weight: 700; flex-shrink: 0; }
+    /* ── Featured Starter Batch ── */
+    #starter-batch, #group-class { scroll-margin-top: 16px; }
 
+    .sb {
+      border: 2px solid var(--accent);
+      background: #FFF7F3;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .sb-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .sb-sub {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .sb-price {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 1.25rem;
+    }
+
+    .sb-price-now {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .sb-price-was {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-faint);
+    }
+
+    .sb-list { margin-top: 0; }
+
+    .sb-list li { font-size: 14px; color: var(--text); }
+
+    .sb-needs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .sb-needs-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-right: 4px;
+    }
+
+    .sb-need {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid #F3D3C6;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sb-spots {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .sb-bonus {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed #F0C4B3;
+    }
+
+    .sb-bonus strong { color: var(--text); }
+
+    .sb-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sb-link:hover { text-decoration: underline; }
+
+    /* ── Pricing ── */
     .plans {
       display: flex;
       flex-direction: column;
@@ -553,6 +678,18 @@
       letter-spacing: -0.02em;
       color: var(--text);
       line-height: 1.1;
+    }
+
+    .plan-price .plan-price-num { font-size: inherit; font-weight: inherit; color: inherit; letter-spacing: inherit; }
+
+    .plan-offer {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 12.5px;
+      line-height: 1.55;
+      border-radius: 8px;
+      padding: 0.625rem 0.75rem;
+      margin: 0.625rem 0 0.25rem;
     }
 
     .plan-price span {
@@ -706,6 +843,12 @@
 
       .banner-nav { padding: 1rem var(--gutter); }
 
+      .announce { position: sticky; top: 0; z-index: 30; }
+
+      .announce-link { font-size: 12px; text-align: left; }
+
+      #starter-batch, #group-class { scroll-margin-top: 56px; }
+
       .banner-brand { font-size: 17px; }
 
       .banner-links { gap: 0.875rem; }
@@ -781,6 +924,17 @@
       .faq-a { font-size: 15px; }
 
       .closing { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+
+      .sb {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        column-gap: 3.5rem;
+        padding: 2.5rem;
+      }
+      .sb-title { font-size: 40px; }
+      .sb-sub { font-size: 17px; }
+      .sb-price-now { font-size: 64px; }
+      .sb-price-was { font-size: 24px; }
       .closing h2 { font-size: 26px; }
       .closing-desc { font-size: 15px; max-width: 60ch; }
     }
@@ -807,6 +961,12 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
 </svg>
+<!-- Announcement bar: text comes from CONFIG.starterBatch -->
+<div class="announce" id="announce" data-needs="starterBatch">
+  <a class="announce-link" href="#starter-batch"><span data-cfg="starterBatch.name">Year-End Starter Batch</span>: <span data-cfg="starterBatch.classes">10</span> live classes for <span data-cfg="starterBatch.price" data-format="inr">₹299</span> · <span data-cfg="starterBatch.window" data-format="short">19–31 Dec</span> →</a>
+  <button class="announce-close" type="button" aria-label="Dismiss announcement">×</button>
+</div>
+
 <!-- Banner: full width, nav on top -->
 <header class="banner">
   <picture class="banner-img">
@@ -823,10 +983,6 @@
     </div>
   </nav>
   <div class="banner-content">
-    <div class="pill">
-      <span class="pill-dot"></span>
-      5 founding spots
-    </div>
     <h1>Train with <span class="accent">Aditya</span></h1>
     <p class="banner-sub">Online coaching, live 1:1 sessions and group classes, built for busy people.</p>
     <a class="btn-wa" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
@@ -837,6 +993,42 @@
 </header>
 
 <div class="page">
+
+  <!-- Starter Batch: every value comes from CONFIG.starterBatch / CONFIG.foundingOffer -->
+  <div class="section" id="starter-batch" data-needs="starterBatch">
+    <div class="sb">
+      <div class="sb-main">
+        <p class="pill"><span class="pill-dot"></span>Limited · Year-end only</p>
+        <h2 class="sb-title"><span data-cfg="starterBatch.name">Year-End Starter Batch</span>: <span data-cfg="starterBatch.classes">10</span> Live Classes for <span data-cfg="starterBatch.price" data-format="inr">₹299</span></h2>
+        <p class="sb-sub">Two weeks of live group workouts on Zoom. Beginner-friendly, no gym needed, done from home. All you need is a yoga mat and the Zoom app on your phone.</p>
+        <p class="sb-price">
+          <span class="sb-price-now" data-cfg="starterBatch.price" data-format="inr">₹299</span>
+          <s class="sb-price-was" data-cfg="starterBatch.strikePrice">₹1,600+</s>
+        </p>
+      </div>
+      <div class="sb-side">
+        <ul class="plan-list sb-list">
+          <li><span data-cfg="starterBatch.classes">10</span> live classes, <span data-cfg="starterBatch.window">19–31 December</span> (schedule shared when you join)</li>
+          <li><span data-cfg="starterBatch.duration">35–45 minutes</span> per class</li>
+          <li>Live form corrections during class</li>
+          <li>Max <span data-cfg="starterBatch.cap">25</span> people</li>
+          <li>Enrollment closes <span data-cfg="starterBatch.enrollmentCloses">17 December</span></li>
+        </ul>
+        <div class="sb-needs">
+          <span class="sb-needs-label">What you need</span>
+          <span class="sb-need"><span aria-hidden="true">🧘</span> Yoga mat</span>
+          <span class="sb-need"><span aria-hidden="true">📱</span> Phone with Zoom</span>
+        </div>
+        <p class="sb-spots">Spots left: <span data-cfg="starterBatch.spotsLeft">25</span>/<span data-cfg="starterBatch.cap">25</span></p>
+        <a class="btn-wa full" id="sb-cta" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%20want%20to%20join%20the%20Year-End%20Starter%20Batch" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+          Reserve my spot on WhatsApp
+        </a>
+        <p class="sb-bonus" data-needs="foundingOffer"><strong>Loved the batch? Become a regular member.</strong> The first <span data-cfg="foundingOffer.spots">5</span> people to enroll in the monthly Group Class by <span data-cfg="foundingOffer.deadline">2 January</span> get <span data-if="foundingOffer.firstMonthOnly">their first month</span><span data-unless="foundingOffer.firstMonthOnly">the Group Class</span> for <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> instead of <span data-cfg="foundingOffer.regularPrice" data-format="inr">₹1,999</span>.</p>
+        <a class="sb-link" href="#group-class">See Group Class details →</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Who it's for (the text from the old hero) -->
   <div class="section">
@@ -941,10 +1133,6 @@
   <!-- Pricing -->
   <div class="section" id="pricing">
     <p class="section-label">Plans &amp; pricing</p>
-    <div class="pill">
-      <span class="pill-dot"></span>
-      Founding member offer: 40% off for the first 5 clients
-    </div>
 
     <div class="plans">
       <div class="plan">
@@ -980,14 +1168,15 @@
       </div>
 
       <div class="plan" id="group-class">
-        <p class="plan-tag">Small group · Max 10 per batch</p>
+        <p class="plan-tag">Small group · Max <span data-cfg="groupClass.cap">10</span> per batch</p>
         <p class="plan-name">Group Class</p>
-        <p class="plan-price">₹1,999 <span>/ month</span></p>
-        <p class="plan-alt">Limited to 10 members per batch, so every person gets individual attention and form corrections.</p>
+        <p class="plan-price"><span class="plan-price-num" data-cfg="groupClass.price" data-format="inr">₹1,999</span> <span>/ month</span></p>
+        <p class="plan-offer" data-needs="foundingOffer"><strong>Founding offer:</strong> <strong data-if="foundingOffer.firstMonthOnly">First month only</strong> <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> for the first <span data-cfg="foundingOffer.spots">5</span> starter batch members who enroll by <span data-cfg="foundingOffer.deadline">2 January</span>.<span data-if="foundingOffer.firstMonthOnly"> Regular <span data-cfg="foundingOffer.regularPrice" data-format="inr">₹1,999</span>/month from month 2.</span></p>
+        <p class="plan-alt">Limited to <span data-cfg="groupClass.cap">10</span> members per batch, so every person gets individual attention and form corrections.</p>
         <ul class="plan-list">
-          <li>3 live classes a week on Zoom</li>
-          <li>45 minutes per session</li>
-          <li>Max 10 members per batch</li>
+          <li><span data-cfg="groupClass.perWeek">3</span> live classes a week on Zoom</li>
+          <li><span data-cfg="groupClass.duration">45 minutes</span> per session</li>
+          <li>Max <span data-cfg="groupClass.cap">10</span> members per batch</li>
           <li>Live form corrections for each member</li>
           <li>Beginner-friendly, done from home (yoga mat + Zoom app)</li>
           <li>WhatsApp group for updates and accountability</li>
@@ -995,13 +1184,6 @@
         <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27d%20like%20to%20join%20the%20monthly%20Group%20Class" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#wa-icon"/></svg>
           Join the Group Class
-        </a>
-        <a class="starter" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20the%202-week%20Starter%20Batch%20%28%E2%82%B9199%29" target="_blank" rel="noopener">
-          <div class="starter-body">
-            <p class="starter-title">2-week Starter Batch: ₹199</p>
-            <p class="starter-desc">Try the group class for two weeks first. Tap to join on WhatsApp.</p>
-          </div>
-          <span class="starter-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -1116,10 +1298,10 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          What equipment do I need?
+          What equipment do I need for Online Coaching or 1:1 sessions?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">For Online Coaching and 1:1 sessions, none in particular. The plan uses whatever you have. For the Group Class, all you need is a yoga mat and the Zoom app, as it's done from home. For any live session, use a phone or laptop placed so I can see your whole body.</p>
+        <p class="faq-a">Nothing in particular. The plan uses whatever you have. For live 1:1 sessions, place your phone or laptop so I can see your whole body.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
@@ -1130,17 +1312,38 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
+          What do I need for the classes?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">Just a yoga mat and the Zoom app on your phone. No gym or equipment needed.</p>
+      </div>
+      <div class="faq-item" data-needs="foundingOffer" data-if="foundingOffer.firstMonthOnly">
+        <button class="faq-q" aria-expanded="false">
+          <span>Is the <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> price for every month?</span>
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">No. <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> is a one-time founding price for your first month only, for the first <span data-cfg="foundingOffer.spots">5</span> starter batch members who enroll by <span data-cfg="foundingOffer.deadline">2 January</span>. From the second month, the Group Class is <span data-cfg="groupClass.price" data-format="inr">₹1,999</span>/month.</p>
+      </div>
+      <div class="faq-item" data-needs="starterBatch">
+        <button class="faq-q" aria-expanded="false">
+          How is the Starter Batch different from the Group Class?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">The Starter Batch is a 2-week, <span data-cfg="starterBatch.classes">10</span>-class trial for up to <span data-cfg="starterBatch.cap">25</span> people. The Group Class is an ongoing monthly membership with a maximum of <span data-cfg="groupClass.cap">10</span> members per batch, for more personal attention.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
           How big are the group classes?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">A maximum of 10 people per batch, so I can still watch everyone's form and correct it during the class. Classes run live on Zoom, 3 times a week, for 45 minutes each.</p>
+        <p class="faq-a">A maximum of <span data-cfg="groupClass.cap">10</span> people per batch, so I can still watch everyone's form and correct it during the class. Classes run live on Zoom, 3 times a week, for 45 minutes each.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
           How much does it cost?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">Online Coaching is ₹2,499/month or ₹6,999 for 3 months. Live 1:1 sessions are ₹5,000 for 12 or ₹3,500 for 8. The Group Class is ₹1,999/month. See <a href="#pricing" style="color:var(--accent)">Plans &amp; pricing</a> for details, including the founding member offer and the ₹199 Starter Batch.</p>
+        <p class="faq-a">Online Coaching is ₹2,499/month or ₹6,999 for 3 months. Live 1:1 sessions are ₹5,000 for 12 or ₹3,500 for 8. The Group Class is <span data-cfg="groupClass.price" data-format="inr">₹1,999</span>/month.<span data-needs="starterBatch"> The <span data-cfg="starterBatch.name">Year-End Starter Batch</span> is <span data-cfg="starterBatch.price" data-format="inr">₹299</span> for <span data-cfg="starterBatch.classes">10</span> live classes.</span> See <a href="#pricing" style="color:var(--accent)">Plans &amp; pricing</a> for details.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
@@ -1195,8 +1398,8 @@
   <div class="closing">
     <div class="closing-star" aria-hidden="true">⭐</div>
     <div class="closing-body">
-      <span class="badge">Founding member offer</span>
-      <h2>5 founding spots. 40% off.</h2>
+      <span class="badge">Free intro call</span>
+      <h2>Not sure which plan fits?</h2>
       <p class="closing-desc">We'll kick off with a free 20-minute intro call — no commitment, just a conversation about where you are and what you're after.</p>
       <a class="btn-wa" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1221,6 +1424,74 @@
 </div>
 <script>
   const WHATSAPP_NUMBER = '918510835602';
+
+  /* ── CONFIG: batch and offer details ──
+     Edit these values and the whole page updates: announcement bar, Starter Batch
+     section, Group Class card and FAQ. Set starterBatch or foundingOffer to null
+     to hide everything about it. */
+  const CONFIG = {
+    starterBatch: {
+      name: 'Year-End Starter Batch',
+      price: 299,
+      strikePrice: '₹1,600+',
+      classes: 10,
+      window: '19–31 December',
+      duration: '35–45 minutes',
+      cap: 25,
+      spotsLeft: 25,
+      enrollmentCloses: '17 December',
+    },
+    groupClass: {
+      price: 1999,
+      cap: 10,
+      perWeek: 3,
+      duration: '45 minutes',
+    },
+    foundingOffer: {
+      price: 1499,
+      regularPrice: 1999,
+      spots: 5,
+      deadline: '2 January',
+      firstMonthOnly: true,
+    },
+  };
+
+  (function applyConfig() {
+    const get = path => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), CONFIG);
+    const formats = {
+      inr: v => '₹' + Number(v).toLocaleString('en-IN'),
+      short: v => String(v).replace(/(January|February|March|April|May|June|July|August|September|October|November|December)/g, m => m.slice(0, 3)),
+    };
+    document.querySelectorAll('[data-needs]').forEach(el => {
+      if (!CONFIG[el.dataset.needs]) el.setAttribute('data-hidden', '');
+    });
+    document.querySelectorAll('[data-if]').forEach(el => {
+      if (!get(el.dataset.if)) el.setAttribute('data-hidden', '');
+    });
+    document.querySelectorAll('[data-unless]').forEach(el => {
+      if (get(el.dataset.unless)) el.setAttribute('data-hidden', '');
+    });
+    document.querySelectorAll('[data-cfg]').forEach(el => {
+      const v = get(el.dataset.cfg);
+      if (v == null) return;
+      const f = formats[el.dataset.format];
+      el.textContent = f ? f(v) : v;
+    });
+    const sb = CONFIG.starterBatch;
+    if (sb) {
+      document.getElementById('sb-cta').href =
+        'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Aditya, I want to join the ' + sb.name);
+    }
+
+    // Announcement bar: dismissal is remembered per batch, so a new batch shows again.
+    const bar = document.getElementById('announce');
+    const key = 'announce-dismissed:' + (sb ? sb.name + '|' + sb.window : '');
+    try { if (localStorage.getItem(key)) bar.setAttribute('data-hidden', ''); } catch (e) {}
+    bar.querySelector('.announce-close').addEventListener('click', () => {
+      bar.setAttribute('data-hidden', '');
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+    });
+  })();
 
   /* ── Testimonials ──
      Add real testimonials only. The section stays hidden while this list is empty.
