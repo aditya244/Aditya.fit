@@ -3,12 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aditya Sinha — 1-on-1 Fitness Coaching</title>
-  <meta name="description" content="1-on-1 online fitness coaching for working professionals. No crash diets, no 2-hour workouts. Online coaching, live 1:1 sessions and group classes.">
-  <meta property="og:title" content="Aditya Sinha — 1-on-1 Fitness Coaching">
-  <meta property="og:description" content="Practical, sustainable fitness coaching built around your job and your life. Online coaching from ₹2,499/month. Free 20-min intro call.">
-  <meta property="og:url" content="https://aditya.fit">
-  <meta property="og:image" content="https://aditya.fit/hero-banner.jpg">
+  <title>Aditya Sinha: Fitness Coaching for Busy People</title>
+  <meta name="description" content="Fitness coaching for busy people: online coaching, live 1:1 video sessions and small group classes, built around your job and your life. No crash diets. Free 20-minute intro call.">
+  <link rel="canonical" href="https://aditya.fit/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#D85A30">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="aditya.fit">
+  <meta property="og:title" content="Aditya Sinha: Fitness Coaching for Busy People">
+  <meta property="og:description" content="Online coaching, live 1:1 video sessions and small group classes, built around your job and your life. Free 20-minute intro call.">
+  <meta property="og:url" content="https://aditya.fit/">
+  <meta property="og:image" content="https://aditya.fit/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aditya Sinha, fitness coach, in the gym">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aditya Sinha: Fitness Coaching for Busy People">
+  <meta name="twitter:description" content="Online coaching, live 1:1 video sessions and small group classes, built around your job and your life. Free 20-minute intro call.">
+  <meta name="twitter:image" content="https://aditya.fit/og-image.jpg">
+  <meta name="twitter:image:alt" content="Aditya Sinha, fitness coach, in the gym">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
@@ -149,10 +163,13 @@
       backdrop-filter: blur(4px);
     }
 
+    a.pill { text-decoration: none; }
+    a.pill:hover { color: var(--white); }
+
     .banner h1 {
       font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
       font-weight: 400;
-      font-size: clamp(56px, 8vw, 132px);
+      font-size: clamp(48px, 5.8vw, 100px);
       line-height: 0.98;
       letter-spacing: 0.01em;
       text-transform: uppercase;
@@ -841,6 +858,32 @@
 
     .testimonial-detail { font-size: 12px; color: var(--text-faint); margin-top: 2px; }
 
+    /* ── Sticky WhatsApp button (mobile only, shown in the mobile media query) ── */
+    .wa-float {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .wa-float svg { width: 28px; height: 28px; }
+
+    /* ── Policies ── */
+    .policy-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .policy-list .why-desc + .why-desc { margin-top: 6px; }
+
+    #policies, #before-you-start, #health-disclaimer { scroll-margin-top: 16px; }
+
     /* ── Mobile ── */
     @media (max-width: 640px) {
       .banner { height: 88svh; min-height: 560px; max-height: 820px; }
@@ -859,7 +902,7 @@
 
       .announce-link { font-size: 12px; text-align: left; }
 
-      #starter-batch, #group-class { scroll-margin-top: 56px; }
+      #starter-batch, #group-class, #policies, #before-you-start, #health-disclaimer { scroll-margin-top: 56px; }
 
       .banner-brand { font-size: 17px; }
 
@@ -869,7 +912,11 @@
 
       .banner-content { left: var(--gutter); right: var(--gutter); bottom: 1.75rem; max-width: none; }
 
-      .banner h1 { font-size: clamp(48px, 15vw, 72px); margin-bottom: 0.75rem; }
+      .banner h1 { font-size: clamp(40px, 12vw, 60px); margin-bottom: 0.75rem; }
+
+      .wa-float { display: flex; }
+
+      footer { padding-bottom: 5.5rem; }
 
       .banner-sub { font-size: 15px; margin-bottom: 1.25rem; }
 
@@ -902,7 +949,7 @@
       .about-role { font-size: 14px; margin-bottom: 1rem; }
       .about-bio { font-size: 17px; max-width: 60ch; }
 
-      .why-list, .info-list {
+      .why-list, .info-list, .policy-list {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 16px;
@@ -975,7 +1022,7 @@
 </svg>
 <!-- Announcement bar: text comes from CONFIG.starterBatch -->
 <div class="announce" id="announce" data-needs="starterBatch">
-  <a class="announce-link" href="#starter-batch"><span data-cfg="starterBatch.name">Year-End Starter Batch</span>: <span data-cfg="starterBatch.classes">10</span> live classes for <span data-cfg="starterBatch.price" data-format="inr">₹299</span> · <span data-cfg="starterBatch.window" data-format="short">19–31 Dec</span> →</a>
+  <a class="announce-link" href="#starter-batch"><span data-cfg="starterBatch.name">Year-End Starter Batch</span>: <span data-cfg="starterBatch.classes">10</span> live classes for <span data-cfg="starterBatch.price" data-format="inr">₹299</span> · <span data-cfg="starterBatch.windowShort">19–31 Dec</span> →</a>
   <button class="announce-close" type="button" aria-label="Dismiss announcement">×</button>
 </div>
 
@@ -983,21 +1030,22 @@
 <header class="banner">
   <picture class="banner-img">
     <source media="(max-width: 640px)" srcset="hero-banner-mobile.jpg">
-    <img src="hero-banner.jpg" alt="Aditya Sinha in the gym" fetchpriority="high">
+    <img src="hero-banner.jpg" alt="Aditya Sinha in a black T-shirt and cap at the gym" fetchpriority="high">
   </picture>
   <nav class="banner-nav" aria-label="Main">
-    <a class="banner-brand" href="#">aditya.fit</a>
+    <a class="banner-brand" href="#top">aditya.fit</a>
     <div class="banner-links">
       <a href="#pricing">Programs</a>
       <a href="#what-you-get" class="hide-xs">Coaching</a>
       <a href="#about">About</a>
-      <a href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">Contact</a>
+      <a data-wa="generic" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">Contact</a>
     </div>
   </nav>
   <div class="banner-content">
-    <h1>Train with <span class="accent">Aditya</span></h1>
-    <p class="banner-sub">Online coaching, live 1:1 sessions and group classes, built for busy people.</p>
-    <a class="btn-wa" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
+    <a class="pill" href="#starter-batch" data-needs="starterBatch"><span class="pill-dot"></span><span data-cfg="starterBatch.name">Year-End Starter Batch</span> · <span data-cfg="starterBatch.windowShort">19–31 Dec</span></a>
+    <h1>Fitness coaching <span class="accent">for busy people.</span></h1>
+    <p class="banner-sub">Online coaching, live 1:1 video sessions and small group classes. I build your plan around your job and your life.</p>
+    <a class="btn-wa" data-wa="generic" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
       <svg aria-hidden="true"><use href="#wa-icon"/></svg>
       Chat with me on WhatsApp
     </a>
@@ -1020,7 +1068,7 @@
       </div>
       <div class="sb-side">
         <ul class="plan-list sb-list">
-          <li><span data-cfg="starterBatch.classes">10</span> live classes, <span data-cfg="starterBatch.window">19–31 December</span> (schedule shared when you join)</li>
+          <li><span data-cfg="starterBatch.classes">10</span> live classes <span data-cfg="starterBatch.windowBetween">between 19 and 31 December</span> (schedule shared when you join)</li>
           <li><span data-cfg="starterBatch.duration">35–45 minutes</span> per class</li>
           <li>Live form corrections during class</li>
           <li>Max <span data-cfg="starterBatch.cap">25</span> people</li>
@@ -1045,7 +1093,7 @@
   <!-- Who it's for (the text from the old hero) -->
   <div class="section">
     <p class="section-label">Who it's for</p>
-    <p class="intro">If you are a busy professional, house wife or someone who is often travelling and find it difficult to focus on your fitness. No problem, train with us. You will have a personalised plan for the gym or home workouts, frequent check-ins, and hands-on form guidance, built around your busy schedule and your life.</p>
+    <p class="intro">If you're a busy professional, a homemaker, or someone who's often travelling and finds it hard to focus on fitness, I can help. I'll give you a personalised plan for gym or home workouts, regular check-ins and hands-on form guidance, built around your schedule and your life.</p>
   </div>
 
   <!-- About -->
@@ -1053,12 +1101,12 @@
     <p class="section-label">About me</p>
     <div class="photo-pair">
       <div class="photo-wrap front">
-        <img src="about-front-waist.jpg" alt="Aditya — front">
-        <!-- Previous front photo, kept for later: <img src="about-front.jpg" alt="Aditya — front"> -->
+        <img src="about-front-waist.jpg" alt="Aditya Sinha's physique, front view" loading="lazy">
+        <!-- Previous front photo, kept for later: <img src="about-front.jpg" alt="Aditya Sinha's physique, front view"> -->
         <span class="photo-tag">Front</span>
       </div>
       <div class="photo-wrap back">
-        <img src="about-back.png" alt="Aditya — back">
+        <img src="about-back.jpg" alt="Aditya Sinha's physique, back view" loading="lazy">
         <span class="photo-tag">Back</span>
       </div>
     </div>
@@ -1075,21 +1123,21 @@
         <span class="why-icon" aria-hidden="true">💼</span>
         <div>
           <p class="why-title">I have a full-time job too</p>
-          <p class="why-desc">I understand busy schedules and limited energy. My programmes are designed for real life, not ideal conditions.</p>
+          <p class="why-desc">I understand busy schedules and limited energy, so my programs are built for real life, not ideal conditions.</p>
         </div>
       </div>
       <div class="why-item">
         <span class="why-icon" aria-hidden="true">📈</span>
         <div>
-          <p class="why-title">7+ years of lifting</p>
-          <p class="why-desc">Built my physique naturally through consistency, discipline and smart training — no shortcuts.</p>
+          <p class="why-title">7+ years of consistent training</p>
+          <p class="why-desc">I built my physique naturally, through consistency, discipline and smart training. No shortcuts.</p>
         </div>
       </div>
       <div class="why-item">
         <span class="why-icon" aria-hidden="true">🎯</span>
         <div>
           <p class="why-title">I coach for adherence, not perfection</p>
-          <p class="why-desc">The best plan is the one you can actually stick to. I build around your life, not the other way around.</p>
+          <p class="why-desc">The best plan is the one you can actually stick to, so I fit your plan around your life, not the other way around.</p>
         </div>
       </div>
     </div>
@@ -1101,43 +1149,43 @@
     <div class="features">
       <div class="feat">
         <span class="feat-icon" aria-hidden="true">🏋️</span>
-        <p class="feat-title">Custom workout plan</p>
-        <p class="feat-desc">Built around your busy schedule and whatever equipment access you have. No gym, no problem!</p>
+        <p class="feat-title">Personalised workout plan</p>
+        <p class="feat-desc">For the gym, at home or bodyweight only, built around your schedule and the equipment you have.</p>
       </div>
       <div class="feat">
         <span class="feat-icon" aria-hidden="true">🥗</span>
         <p class="feat-title">Nutrition guidance</p>
-        <p class="feat-desc">A balanced and sustainable framework — no rigid diets, no gimmicky shortcuts</p>
+        <p class="feat-desc">Personalised and flexible. No crash diets, no gimmicky shortcuts.</p>
       </div>
       <div class="feat">
-        <span class="feat-icon" aria-hidden="true">💬</span>
-        <p class="feat-title">Twice-weekly video call check-ins</p>
-        <p class="feat-desc">Two video calls a week to review your progress and adjust your plan</p>
+        <span class="feat-icon" aria-hidden="true">▶️</span>
+        <p class="feat-title">Exercise video library</p>
+        <p class="feat-desc">My own demo videos for home and gym workouts, so you know exactly how every movement should look.</p>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">🍲</span>
+        <p class="feat-title">Recipe library</p>
+        <p class="feat-desc">Veg and non-veg recipes for breakfast, lunch, dinner and snacks.</p>
       </div>
       <div class="feat">
         <span class="feat-icon" aria-hidden="true">🎥</span>
         <p class="feat-title">Form feedback</p>
-        <p class="feat-desc">Frequent review of your workout form and posture. Send me a clip, I'll fix your technique</p>
+        <p class="feat-desc">Send me a clip of your workout and I'll review your form and technique.</p>
       </div>
       <div class="feat">
-        <span class="feat-icon" aria-hidden="true">▶️</span>
-        <p class="feat-title">Exercise reference videos</p>
-        <p class="feat-desc">A guide for every movement in your plan. New to gym? No worries, we will figure out together.</p>
-      </div>
-      <div class="feat">
-        <span class="feat-icon" aria-hidden="true">🔧</span>
-        <p class="feat-title">Plan adjustments</p>
-        <p class="feat-desc">Regular plan updates depending on your progress and commitments.</p>
+        <span class="feat-icon" aria-hidden="true">📹</span>
+        <p class="feat-title">Video call check-ins every 2 weeks</p>
+        <p class="feat-desc">A video call to review your progress and adjust your plan.</p>
       </div>
       <div class="feat">
         <span class="feat-icon" aria-hidden="true">💬</span>
         <p class="feat-title">WhatsApp support</p>
-        <p class="feat-desc">Message me anytime with questions. I'll get back to you same day.</p>
+        <p class="feat-desc">Message me with any question. I reply the same day.</p>
       </div>
       <div class="feat">
-        <span class="feat-icon" aria-hidden="true">📋</span>
-        <p class="feat-title">Progress tracking</p>
-        <p class="feat-desc">We monitor your weight and performance week on week so you can see exactly how far you've come.</p>
+        <span class="feat-icon" aria-hidden="true">🔧</span>
+        <p class="feat-title">Plan adjustments</p>
+        <p class="feat-desc">Your plan is updated based on your progress, so you keep moving forward.</p>
       </div>
     </div>
   </div>
@@ -1149,18 +1197,21 @@
     <div class="plans">
       <div class="plan">
         <p class="plan-name">Online Coaching</p>
-        <p class="plan-price">₹2,499 <span>/ month</span></p>
-        <p class="plan-alt">or <strong>₹6,999 for 3 months</strong></p>
+        <p class="plan-price">₹2,999 <span>/ month</span></p>
+        <p class="plan-alt">or <strong>₹7,999 for 3 months</strong> · Save ₹998</p>
         <ul class="plan-list">
-          <li>Custom workout plan</li>
-          <li>Flexible nutrition guidance</li>
-          <li>Form feedback on your videos</li>
-          <li>WhatsApp support</li>
-          <li>Twice-weekly video call check-ins</li>
+          <li>Personalised workout plan for gym, home or bodyweight</li>
+          <li>Personalised nutrition guidance (flexible, no crash diets)</li>
+          <li>Exercise video library: my own demo videos for home and gym workouts</li>
+          <li>Recipe library: veg and non-veg recipes for breakfast, lunch, dinner and snacks</li>
+          <li>Form feedback on the workout videos you send</li>
+          <li>Video call check-ins every 2 weeks</li>
+          <li>WhatsApp support with same-day replies</li>
+          <li>Plan adjustments based on your progress</li>
         </ul>
         <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Online%20Coaching" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#wa-icon"/></svg>
-          Ask about Online Coaching
+          Start Online Coaching
         </a>
         <p class="plan-note">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
@@ -1169,18 +1220,30 @@
       </div>
 
       <div class="plan">
+        <p class="plan-tag">Most personal</p>
         <p class="plan-name">Live 1:1 Video Sessions</p>
         <p class="plan-price">₹5,000 <span>/ 12 sessions</span></p>
         <p class="plan-alt"><strong>10 + 2 free</strong> · or 8 sessions for ₹3,500</p>
+        <p class="plan-alt"><strong>Everything in Online Coaching, plus:</strong></p>
         <ul class="plan-list">
-          <li>45-minute sessions on Google Meet</li>
-          <li>Train at your gym or at home</li>
-          <li>Live form correction while you train</li>
+          <li>12 live 1:1 sessions per month (45 minutes each) on Google Meet/Zoom</li>
+          <li>Train with me live at your gym or at home</li>
+          <li>Real-time form correction during every session</li>
+          <li>Personalised plan for the days between sessions</li>
+          <li>Personalised nutrition guidance + recipe library</li>
+          <li>Exercise video library for home and gym</li>
+          <li>Video call check-ins every 2 weeks</li>
+          <li>Direct WhatsApp access to me for any doubt or query, with priority replies</li>
+          <li>Monthly progress review (weight, measurements, strength)</li>
         </ul>
         <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Live%201%3A1%20Video%20Sessions" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#wa-icon"/></svg>
-          Ask about 1:1 Sessions
+          Book Live 1:1 Sessions
         </a>
+        <p class="plan-note">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
+          <span>Session packs are valid for 30 days. Rescheduling needs 24 hours' notice.</span>
+        </p>
         <p class="plan-note">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
           <span>Training at home without a gym? You'll need a few inexpensive basics, like a yoga mat and resistance bands. I'll tell you exactly what to get when you join.</span>
@@ -1217,8 +1280,8 @@
       <div class="why-item">
         <span class="why-icon" aria-hidden="true">🕕</span>
         <div>
-          <p class="why-title">Custom time slots</p>
-          <p class="why-desc">We pick a slot that suits your schedule and my availability. We'll fix the timing together on WhatsApp.</p>
+          <p class="why-title">Session times</p>
+          <p class="why-desc">Session times are agreed with you when you join.</p>
         </div>
       </div>
       <div class="why-item">
@@ -1238,17 +1301,31 @@
     </div>
   </div>
 
-  <!-- International / NRI: hidden for now, uncomment to go live.
+  <!-- International / NRI -->
   <div class="section" id="international">
     <p class="section-label">International / NRI</p>
     <h2 class="section-title">Coaching for Indians abroad</h2>
-    <p class="section-intro">Living abroad shouldn't mean giving up the food you grew up on. Your diet plan is built around Indian food (dal, roti, rice), adjusted to what you can actually buy where you live.</p>
+    <p class="section-intro">Living abroad shouldn't mean giving up the food you grew up on.</p>
     <div class="info-list">
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">🍛</span>
+        <div>
+          <p class="why-title">Built around Indian food</p>
+          <p class="why-desc">Your nutrition is built around Indian food (dal, roti, rice), adjusted to what you can buy where you live.</p>
+        </div>
+      </div>
       <div class="why-item">
         <span class="why-icon" aria-hidden="true">🕰️</span>
         <div>
-          <p class="why-title">Timing that works for you</p>
-          <p class="why-desc">Session times can be discussed and planned around your time zone.</p>
+          <p class="why-title">Best for Gulf time zones</p>
+          <p class="why-desc">Live sessions are best suited to Gulf time zones (UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain). All times are in IST.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">💳</span>
+        <div>
+          <p class="why-title">International payments</p>
+          <p class="why-desc">International payments are accepted.</p>
         </div>
       </div>
     </div>
@@ -1259,14 +1336,13 @@
       </a>
     </p>
   </div>
-  -->
 
   <!-- Before you start: health check -->
   <div class="section" id="before-you-start">
     <p class="section-label">Before you start</p>
     <h2 class="section-title">A quick health check</h2>
-    <p class="disclaimer"><strong>Not a substitute for medical advice.</strong> If you have an injury, heart condition, or are pregnant, get clearance from your doctor first.</p>
-    <p class="section-intro">Before your first session, please answer these 8 yes/no questions. Your answers are sent to me on WhatsApp and are only used to plan your training safely.</p>
+    <p class="disclaimer" id="health-disclaimer"><strong>Not a substitute for medical advice.</strong> If you have an injury, heart condition, or are pregnant, get clearance from your doctor first.</p>
+    <p class="section-intro">Before your first session, please <a href="#parq" style="color:var(--accent)">fill in this health questionnaire</a> (PAR-Q style, 8 yes/no questions). Your answers are sent to me on WhatsApp and are only used to plan your training safely.</p>
     <form class="parq" id="parq">
       <fieldset class="parq-q"><legend>1. Has a doctor ever said you have a heart condition or high blood pressure?</legend>
         <div class="parq-opts"><label><input type="radio" name="q1" value="Yes" required> Yes</label><label><input type="radio" name="q1" value="No"> No</label></div></fieldset>
@@ -1307,14 +1383,7 @@
           I'm a complete beginner. Will that be a problem?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">Not at all. Every exercise comes with a reference video. In your first two weeks, record a short clip of each new movement and send it to me. I'll send back specific feedback on your form.</p>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          Should I train at home or at a gym?
-          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="faq-a">Either works. I build your plan around where you'll actually train: a full gym or a home setup. Live 1:1 sessions work the same way, so you can join from your gym or from home.</p>
+        <p class="faq-a">Not at all. Every exercise in your plan comes with a reference video. For your first 2 weeks, send me a short clip of each new exercise and I'll review your form. After that, form feedback continues whenever you send me a video.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
@@ -1328,82 +1397,86 @@
           How do the check-ins work?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">We have twice-weekly video call check-ins to review your progress, talk through how training is going, and adjust your plan.</p>
-      </div>
-      <div class="faq-item" data-needs="foundingOffer" data-if="foundingOffer.firstMonthOnly">
-        <button class="faq-q" aria-expanded="false">
-          <span>Is the <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> price for every month?</span>
-          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="faq-a">No. <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> is a one-time founding price for your first month only, for the first <span data-cfg="foundingOffer.spots">5</span> starter batch members who enroll by <span data-cfg="foundingOffer.deadline">2 January</span>. From the second month, the Group Class is <span data-cfg="groupClass.price" data-format="inr">₹1,999</span>/month.</p>
-      </div>
-      <div class="faq-item" data-needs="starterBatch">
-        <button class="faq-q" aria-expanded="false">
-          How is the Starter Batch different from the Group Class?
-          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="faq-a">The Starter Batch is a 2-week, <span data-cfg="starterBatch.classes">10</span>-class trial for up to <span data-cfg="starterBatch.cap">25</span> people. The Group Class is an ongoing monthly membership with a maximum of <span data-cfg="groupClass.cap">10</span> members per batch, for more personal attention.</p>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          How big are the group classes?
-          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="faq-a">A maximum of <span data-cfg="groupClass.cap">10</span> people per batch, so I can still watch everyone's form and correct it during the class. Classes run live on Zoom, 3 times a week, for 45 minutes each.</p>
+        <p class="faq-a">You get a video call check-in every 2 weeks to review your progress, talk through how training is going and adjust your plan. In between, you have WhatsApp support for any questions.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
           How much does it cost?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">Online Coaching is ₹2,499/month or ₹6,999 for 3 months. Live 1:1 sessions are ₹5,000 for 12 or ₹3,500 for 8. The Group Class is <span data-cfg="groupClass.price" data-format="inr">₹1,999</span>/month.<span data-needs="starterBatch"> The <span data-cfg="starterBatch.name">Year-End Starter Batch</span> is <span data-cfg="starterBatch.price" data-format="inr">₹299</span> for <span data-cfg="starterBatch.classes">10</span> live classes.</span> See <a href="#pricing" style="color:var(--accent)">Plans &amp; pricing</a> for details.</p>
+        <p class="faq-a">Online Coaching is ₹2,999/month or ₹7,999 for 3 months. Live 1:1 Video Sessions are ₹5,000 for 12 sessions or ₹3,500 for 8. The Group Class is <span data-cfg="groupClass.price" data-format="inr">₹1,999</span>/month.<span data-needs="starterBatch"> The <span data-cfg="starterBatch.name">Year-End Starter Batch</span> is <span data-cfg="starterBatch.price" data-format="inr">₹299</span> for <span data-cfg="starterBatch.classes">10</span> live classes.</span> See <a href="#pricing" style="color:var(--accent)">Plans &amp; pricing</a> for everything included in each plan.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          How does payment work?
+          What's the difference between Online Coaching and Live 1:1 Sessions?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">In India, you pay by UPI. I'll share the payment details on WhatsApp once we've agreed on a plan.</p>
-      </div>
-      <!-- International FAQ: hidden with the NRI section.
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          I live outside India. What about time zones?
-          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="faq-a">All session times are in IST. Live sessions suit Gulf time zones best (UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain). If you're further away, Online Coaching works in any time zone: you train when it suits you, and we stay in touch on WhatsApp.</p>
-      </div>
-      -->
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">
-          Is there a minimum commitment?
-          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="faq-a">No. Monthly plans run month to month. The 3-month Online Coaching plan is optional and simply costs less. Session packs are valid for 30 days.</p>
+        <p class="faq-a">With Online Coaching, you train on your own with a personalised plan, and I support you with form feedback on your videos, video call check-ins every 2 weeks and WhatsApp support. Live 1:1 Video Sessions include everything in Online Coaching, plus 45-minute sessions where you train live with me on Google Meet or Zoom, with real-time form correction, priority WhatsApp replies and a monthly progress review.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          What happens to my progress photos and data?
+          How do I access the video and recipe libraries?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">Your progress photos and data are only used to coach you, and are never shared without your written consent.</p>
+        <p class="faq-a">Once you join, you get private, view-only access to my exercise video library and recipe library. They're for members only.</p>
+      </div>
+      <div class="faq-item" data-needs="foundingOffer" data-if="foundingOffer.firstMonthOnly">
+        <button class="faq-q" aria-expanded="false">
+          <span>Is the <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> price for every month?</span>
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">No. <span data-cfg="foundingOffer.price" data-format="inr">₹1,499</span> is a founding price for your first month only, for the first <span data-cfg="foundingOffer.spots">5</span> starter batch members who enroll by <span data-cfg="foundingOffer.deadline">2 January</span>. From month 2, the Group Class is <span data-cfg="groupClass.price" data-format="inr">₹1,999</span>/month.</p>
+      </div>
+      <div class="faq-item" data-needs="starterBatch">
+        <button class="faq-q" aria-expanded="false">
+          How is the Starter Batch different from the Group Class?
+          <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="faq-a">The Starter Batch runs for 2 weeks: <span data-cfg="starterBatch.classes">10</span> live classes for up to <span data-cfg="starterBatch.cap">25</span> people. The Group Class is an ongoing monthly membership with a maximum of <span data-cfg="groupClass.cap">10</span> members per batch, so you get more individual attention.</p>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
           When can I start?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">As soon as we've had a quick 20-minute intro call and you've filled in the health check above. Message me on WhatsApp and we'll find a time.</p>
+        <p class="faq-a">Message me on WhatsApp and I'll set up a free 20-minute intro call with you. Please also fill in the <a href="#before-you-start" style="color:var(--accent)">health check</a> before your first session.</p>
       </div>
-      <!-- TODO: refund/cancellation policy. Fill in your terms and uncomment.
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">
-          What is your refund and cancellation policy?
+          How does payment work?
           <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <p class="faq-a">[your terms]</p>
+        <p class="faq-a">In India, you pay by UPI. If you live outside India, international payments are accepted. I'll share the payment details on WhatsApp once you've picked a plan.</p>
       </div>
-      -->
+    </div>
+  </div>
+
+  <!-- Policies -->
+  <div class="section" id="policies">
+    <p class="section-label">Policies</p>
+    <div class="policy-list">
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">↩️</span>
+        <div>
+          <p class="why-title">Refund &amp; cancellation</p>
+          <!-- TODO: add your refund terms here, e.g. <p class="why-desc">[your refund terms]</p> -->
+          <p class="why-desc">Rescheduling a live session needs 24 hours' notice. Missed sessions are not carried forward.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">📆</span>
+        <div>
+          <p class="why-title">Minimum commitment</p>
+          <p class="why-desc">Monthly plans run month to month. The 3-month Online Coaching plan is optional and simply costs less. Session packs are valid for 30 days.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon" aria-hidden="true">🔒</span>
+        <div>
+          <p class="why-title">Privacy</p>
+          <p class="why-desc">Your progress photos and data are used only for coaching you, and are never shared without your written consent.</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1413,26 +1486,31 @@
     <div class="closing-body">
       <span class="badge">Free intro call</span>
       <h2>Not sure which plan fits?</h2>
-      <p class="closing-desc">We'll kick off with a free 20-minute intro call — no commitment, just a conversation about where you are and what you're after.</p>
-      <a class="btn-wa" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
+      <p class="closing-desc">Start with a free 20-minute intro call with me. No commitment, just a conversation about where you are and what you're after.</p>
+      <a class="btn-wa" data-wa="generic" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
         Message me on WhatsApp
       </a>
-      <p class="closing-note">Usually responds within a few hours</p>
+      <p class="closing-note">I usually reply within a few hours</p>
     </div>
   </div>
 
   <!-- Footer -->
   <footer>
-    <a href="https://instagram.com/get_fitwithadi" target="_blank" rel="noopener">@get_fitwithadi</a>
+    <a href="#policies">Policies</a>
     &nbsp;·&nbsp;
-    aditya.fit
+    <a href="#health-disclaimer">Health disclaimer</a>
     &nbsp;·&nbsp;
-    <a href="#faq">Policies &amp; FAQ</a>
+    <a href="https://instagram.com/get_fitwithadi" target="_blank" rel="noopener">Instagram @get_fitwithadi</a>
     <p class="footer-disclaimer">Not a substitute for medical advice. If you have an injury, heart condition, or are pregnant, get clearance from your doctor first.</p>
   </footer>
+
+  <!-- Sticky WhatsApp button (mobile only) -->
+  <a class="wa-float" data-wa="generic" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp">
+    <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+  </a>
 
 </div>
 <script>
@@ -1448,7 +1526,8 @@
       price: 299,
       strikePrice: '₹1,600+',
       classes: 10,
-      window: '19–31 December',
+      startDate: '19 December',
+      endDate: '31 December',
       duration: '35–45 minutes',
       cap: 25,
       spotsLeft: 25,
@@ -1470,10 +1549,21 @@
   };
 
   (function applyConfig() {
+    // Derived date text: '19–31 Dec' (announcement bar, hero badge) and
+    // 'between 19 and 31 December' (Starter Batch bullet).
+    if (CONFIG.starterBatch) {
+      const sb = CONFIG.starterBatch;
+      const [sDay, sMonth] = sb.startDate.split(' ');
+      const [eDay, eMonth] = sb.endDate.split(' ');
+      const short = m => m.slice(0, 3);
+      const same = sMonth === eMonth;
+      sb.window = same ? sDay + '–' + sb.endDate : sb.startDate + ' – ' + sb.endDate;
+      sb.windowShort = same ? sDay + '–' + eDay + ' ' + short(eMonth) : sDay + ' ' + short(sMonth) + ' – ' + eDay + ' ' + short(eMonth);
+      sb.windowBetween = 'between ' + (same ? sDay : sb.startDate) + ' and ' + sb.endDate;
+    }
     const get = path => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), CONFIG);
     const formats = {
       inr: v => '₹' + Number(v).toLocaleString('en-IN'),
-      short: v => String(v).replace(/(January|February|March|April|May|June|July|August|September|October|November|December)/g, m => m.slice(0, 3)),
     };
     document.querySelectorAll('[data-needs]').forEach(el => {
       if (!CONFIG[el.dataset.needs]) el.setAttribute('data-hidden', '');
@@ -1504,6 +1594,32 @@
       bar.setAttribute('data-hidden', '');
       try { localStorage.setItem(key, '1'); } catch (e) {}
     });
+  })();
+
+  /* ── WhatsApp source tracking ──
+     Share links like aditya.fit/?src=ig and every general "chat with me" button
+     (marked data-wa="generic") opens WhatsApp with that source's message.
+     Unknown or missing src falls back to the generic message. Plan buttons keep
+     their own plan-specific messages. */
+  const WA_MESSAGES = {
+    generic: "Hi Aditya, I'm interested in your fitness coaching",
+    society: "Hi Aditya, I heard about you in my society and I'm interested in your fitness coaching",
+    ig: "Hi Aditya, I found you on Instagram and I'm interested in your fitness coaching",
+    li: "Hi Aditya, I found you on LinkedIn and I'm interested in your fitness coaching",
+  };
+
+  (function applySource() {
+    let src = null;
+    try {
+      src = new URLSearchParams(location.search).get('src');
+      if (src) src = src.toLowerCase();
+      // Remember the source for this visit, so it survives in-page navigation.
+      if (src && WA_MESSAGES[src]) sessionStorage.setItem('wa-src', src);
+      else src = sessionStorage.getItem('wa-src');
+    } catch (e) {}
+    const msg = WA_MESSAGES[src] || WA_MESSAGES.generic;
+    const href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+    document.querySelectorAll('[data-wa="generic"]').forEach(a => { a.href = href; });
   })();
 
   /* ── Testimonials ──
@@ -1553,8 +1669,8 @@
     result.hidden = false;
     result.classList.toggle('flag', anyYes);
     result.textContent = anyYes
-      ? 'You answered "Yes" to at least one question. Please get clearance from your doctor before we start. Send me your answers anyway and we will plan around it.'
-      : 'Thanks, all clear. Send me your answers and we can get started.';
+      ? 'You answered "Yes" to at least one question. Please get clearance from your doctor before you start. Send me your answers anyway and I\'ll plan around it.'
+      : 'Thanks, all clear. Send me your answers and I\'ll help you get started.';
     const msg = "Hi Aditya, here is my health check (before you start):\n\n" + lines.join('\n') +
       (anyYes ? '\n\nI answered Yes to at least one question.' : '');
     window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
