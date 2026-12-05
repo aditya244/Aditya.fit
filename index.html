@@ -885,6 +885,130 @@
 
     .wa-float svg { width: 28px; height: 28px; }
 
+    /* ── Form fields (enquiry pop-up + health form) ── */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .field-label { font-size: 13px; font-weight: 700; color: var(--text); }
+
+    .field-hint { font-weight: 500; color: var(--text-faint); }
+
+    .field-input {
+      font: inherit;
+      font-size: 16px; /* 16px stops iOS zooming in on focus */
+      padding: 11px 12px;
+      border: 1px solid #DDD;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--text);
+      width: 100%;
+    }
+
+    .field-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+
+    .field-input[aria-invalid="true"] { border-color: #C0392B; }
+
+    .field-error { font-size: 12.5px; font-weight: 600; color: #C0392B; line-height: 1.4; }
+
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .consent input { accent-color: var(--accent); width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    fieldset.field { border: none; padding: 0; margin: 0; min-width: 0; }
+
+    fieldset.field legend { padding: 0; margin-bottom: 8px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; border: none; }
+
+    .chip {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid #DDD;
+      background: var(--white);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+    .chip:focus-visible, .modal-close:focus-visible, .btn-wa:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button.btn-wa { font-family: inherit; border: none; cursor: pointer; }
+
+    /* ── Enquiry pop-up ── */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .modal[hidden] { display: none; }
+
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 16px;
+      border-top: 4px solid var(--accent);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      padding-right: 2rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { background: var(--accent-light); color: var(--accent-dark); }
+
+    body.modal-open { overflow: hidden; }
+
+    .parq-full { grid-column: 1 / -1; }
+
+    .parq-full .field-input { max-width: 420px; }
+
     /* ── Policies ── */
     .policy-list { display: flex; flex-direction: column; gap: 8px; }
 
@@ -923,6 +1047,15 @@
       .banner h1 { font-size: clamp(40px, 12vw, 60px); margin-bottom: 0.75rem; }
 
       .wa-float { display: flex; }
+
+      /* Pop-up becomes a full-width bottom sheet */
+      .modal { align-items: flex-end; padding: 0; }
+      .modal-panel {
+        max-width: none;
+        max-height: 90vh;
+        border-radius: 16px 16px 0 0;
+        padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+      }
 
       footer { padding-bottom: 5.5rem; }
 
@@ -1023,6 +1156,26 @@
       .photo-pair { grid-template-columns: 1fr 1fr; }
     }
   </style>
+  <script>
+    /* Vercel Web Analytics privacy filter (runs before every event is sent):
+       - never record wa.me / WhatsApp URLs or their prefilled text
+       - keep only ?src= in page URLs, so no form value or other query data is recorded
+       Form field values are never put in a URL and never sent to analytics. */
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', function (event) {
+      try {
+        if (/wa\.me|whatsapp/i.test(event.url)) return null;
+        var url = new URL(event.url);
+        if (url.hostname !== location.hostname) return null;
+        var src = url.searchParams.get('src');
+        url.search = src ? '?src=' + encodeURIComponent(src) : '';
+        url.hash = '';
+        return Object.assign({}, event, { url: url.toString() });
+      } catch (e) {
+        return null;
+      }
+    });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -1048,14 +1201,14 @@
       <a href="#pricing">Programs</a>
       <a href="#what-you-get" class="hide-xs">Coaching</a>
       <a href="#about">About</a>
-      <a data-wa="generic" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">Contact</a>
+      <a data-enquiry="your coaching" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">Contact</a>
     </div>
   </nav>
   <div class="banner-content">
     <a class="pill" href="#starter-batch" data-needs="starterBatch"><span class="pill-dot"></span><span data-cfg="starterBatch.name">Year-End Starter Batch</span> · <span data-cfg="starterBatch.windowShort">19–31 Dec</span></a>
     <h1>Fitness coaching <span class="accent">for busy people.</span></h1>
     <p class="banner-sub">Online coaching, live 1:1 video sessions and small group classes. I build your plan around your job and your life.</p>
-    <a class="btn-wa" data-wa="generic" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
+    <a class="btn-wa" data-enquiry="your coaching" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
       <svg aria-hidden="true"><use href="#wa-icon"/></svg>
       Chat with me on WhatsApp
     </a>
@@ -1090,7 +1243,7 @@
           <span class="sb-need"><span aria-hidden="true">📱</span> Phone with Zoom</span>
         </div>
         <p class="sb-spots">Spots left: <span data-cfg="starterBatch.spotsLeft">25</span>/<span data-cfg="starterBatch.cap">25</span></p>
-        <a class="btn-wa full" id="sb-cta" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%20want%20to%20join%20the%20Year-End%20Starter%20Batch" target="_blank" rel="noopener">
+        <a class="btn-wa full" id="sb-cta" data-enquiry="starterBatch" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%20want%20to%20join%20the%20Year-End%20Starter%20Batch" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#wa-icon"/></svg>
           Reserve my spot on WhatsApp
         </a>
@@ -1224,7 +1377,7 @@
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
             <span>Training at home without a gym? You'll need a few inexpensive basics, like a yoga mat and resistance bands. I'll tell you exactly what to get when you join.</span>
           </p>
-          <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Online%20Coaching" target="_blank" rel="noopener">
+          <a class="btn-wa full" data-enquiry="Online Coaching" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Online%20Coaching" target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#wa-icon"/></svg>
             Start Online Coaching
           </a>
@@ -1257,7 +1410,7 @@
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.85" fill="currentColor"/></svg>
             <span>Training at home without a gym? You'll need a few inexpensive basics, like a yoga mat and resistance bands. I'll tell you exactly what to get when you join.</span>
           </p>
-          <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Live%201%3A1%20Video%20Sessions" target="_blank" rel="noopener">
+          <a class="btn-wa full" data-enquiry="Live 1:1 Video Sessions" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20Live%201%3A1%20Video%20Sessions" target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#wa-icon"/></svg>
             Book Live 1:1 Sessions
           </a>
@@ -1279,7 +1432,7 @@
           <li>WhatsApp group for updates and accountability</li>
         </ul>
         <div class="plan-foot">
-          <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27d%20like%20to%20join%20the%20monthly%20Group%20Class" target="_blank" rel="noopener">
+          <a class="btn-wa full" data-enquiry="the monthly Group Class" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27d%20like%20to%20join%20the%20monthly%20Group%20Class" target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#wa-icon"/></svg>
             Join the Group Class
           </a>
@@ -1339,7 +1492,7 @@
       </div>
     </div>
     <p style="margin-top:1rem">
-      <a class="btn-wa full" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20coaching%20for%20Indians%20abroad" target="_blank" rel="noopener">
+      <a class="btn-wa full" data-enquiry="coaching for Indians abroad" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20coaching%20for%20Indians%20abroad" target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#wa-icon"/></svg>
         Ask about international coaching
       </a>
@@ -1352,23 +1505,32 @@
     <h2 class="section-title">A quick health check</h2>
     <p class="disclaimer" id="health-disclaimer"><strong>Not a substitute for medical advice.</strong> If you have an injury, heart condition, or are pregnant, get clearance from your doctor first.</p>
     <p class="section-intro">Before your first session, please <a href="#parq" style="color:var(--accent)">fill in this health questionnaire</a> (PAR-Q style, 8 yes/no questions). Your answers are sent to me on WhatsApp and are only used to plan your training safely.</p>
-    <form class="parq" id="parq">
+    <form class="parq" id="parq" novalidate>
+      <div class="field parq-full">
+        <label class="field-label" for="parq-name">Your name</label>
+        <input class="field-input" type="text" id="parq-name" name="name" autocomplete="name" required aria-describedby="parq-name-error">
+        <p class="field-error" id="parq-name-error" hidden>Please enter your name.</p>
+      </div>
       <fieldset class="parq-q"><legend>1. Has a doctor ever said you have a heart condition or high blood pressure?</legend>
-        <div class="parq-opts"><label><input type="radio" name="q1" value="Yes" required> Yes</label><label><input type="radio" name="q1" value="No"> No</label></div></fieldset>
+        <div class="parq-opts"><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label></div></fieldset>
       <fieldset class="parq-q"><legend>2. Do you feel chest pain at rest, during daily activities or during exercise?</legend>
-        <div class="parq-opts"><label><input type="radio" name="q2" value="Yes" required> Yes</label><label><input type="radio" name="q2" value="No"> No</label></div></fieldset>
+        <div class="parq-opts"><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label></div></fieldset>
       <fieldset class="parq-q"><legend>3. In the last 12 months, have you lost your balance because of dizziness, or lost consciousness?</legend>
-        <div class="parq-opts"><label><input type="radio" name="q3" value="Yes" required> Yes</label><label><input type="radio" name="q3" value="No"> No</label></div></fieldset>
+        <div class="parq-opts"><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label></div></fieldset>
       <fieldset class="parq-q"><legend>4. Have you been diagnosed with any other chronic medical condition (e.g. diabetes, asthma, thyroid)?</legend>
-        <div class="parq-opts"><label><input type="radio" name="q4" value="Yes" required> Yes</label><label><input type="radio" name="q4" value="No"> No</label></div></fieldset>
+        <div class="parq-opts"><label><input type="radio" name="q4" value="Yes"> Yes</label><label><input type="radio" name="q4" value="No"> No</label></div></fieldset>
       <fieldset class="parq-q"><legend>5. Do you currently take prescribed medication for a chronic condition?</legend>
-        <div class="parq-opts"><label><input type="radio" name="q5" value="Yes" required> Yes</label><label><input type="radio" name="q5" value="No"> No</label></div></fieldset>
+        <div class="parq-opts"><label><input type="radio" name="q5" value="Yes"> Yes</label><label><input type="radio" name="q5" value="No"> No</label></div></fieldset>
       <fieldset class="parq-q"><legend>6. In the last 12 months, have you had a bone, joint or muscle injury that exercise could make worse?</legend>
-        <div class="parq-opts"><label><input type="radio" name="q6" value="Yes" required> Yes</label><label><input type="radio" name="q6" value="No"> No</label></div></fieldset>
+        <div class="parq-opts"><label><input type="radio" name="q6" value="Yes"> Yes</label><label><input type="radio" name="q6" value="No"> No</label></div></fieldset>
       <fieldset class="parq-q"><legend>7. Has a doctor ever said you should only exercise under medical supervision?</legend>
-        <div class="parq-opts"><label><input type="radio" name="q7" value="Yes" required> Yes</label><label><input type="radio" name="q7" value="No"> No</label></div></fieldset>
+        <div class="parq-opts"><label><input type="radio" name="q7" value="Yes"> Yes</label><label><input type="radio" name="q7" value="No"> No</label></div></fieldset>
       <fieldset class="parq-q"><legend>8. Are you pregnant, or have you given birth in the last 6 months?</legend>
-        <div class="parq-opts"><label><input type="radio" name="q8" value="Yes" required> Yes</label><label><input type="radio" name="q8" value="No"> No</label></div></fieldset>
+        <div class="parq-opts"><label><input type="radio" name="q8" value="Yes"> Yes</label><label><input type="radio" name="q8" value="No"> No</label></div></fieldset>
+      <div class="field parq-full">
+        <label class="consent"><input type="checkbox" id="parq-consent" name="consent" required aria-describedby="parq-consent-error"> I agree to share these answers with Aditya on WhatsApp, to be used only to plan my training safely.</label>
+        <p class="field-error" id="parq-consent-error" hidden>Please tick this box to continue.</p>
+      </div>
       <p class="parq-result" id="parq-result" hidden></p>
       <button type="submit" class="btn-wa full parq-submit">
         <svg aria-hidden="true"><use href="#wa-icon"/></svg>
@@ -1496,7 +1658,7 @@
       <span class="badge">Free intro call</span>
       <h2>Not sure which plan fits?</h2>
       <p class="closing-desc">Start with a free 20-minute intro call with me. No commitment, just a conversation about where you are and what you're after.</p>
-      <a class="btn-wa" data-wa="generic" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
+      <a class="btn-wa" data-enquiry="your coaching" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
@@ -1517,9 +1679,30 @@
   </footer>
 
   <!-- Sticky WhatsApp button (mobile only) -->
-  <a class="wa-float" data-wa="generic" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp">
+  <a class="wa-float" data-enquiry="your coaching" href="https://wa.me/918510835602?text=Hi%20Aditya%2C%20I%27m%20interested%20in%20your%20fitness%20coaching" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp">
     <svg aria-hidden="true"><use href="#wa-icon"/></svg>
   </a>
+
+  <!-- Enquiry pop-up: opened by every [data-enquiry] button, then continues to WhatsApp -->
+  <div class="modal" id="enquiry" hidden>
+    <form class="modal-panel" id="enquiry-form" role="dialog" aria-modal="true" aria-labelledby="enquiry-title" novalidate>
+      <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      <h2 class="modal-title" id="enquiry-title">Quick intro before we chat</h2>
+      <div class="field">
+        <label class="field-label" for="enquiry-name">Your name</label>
+        <input class="field-input" type="text" id="enquiry-name" name="name" autocomplete="name" required aria-describedby="enquiry-name-error">
+        <p class="field-error" id="enquiry-name-error" hidden>Please enter your name.</p>
+      </div>
+      <fieldset class="field">
+        <legend class="field-label" id="enquiry-goals-label">What are your goals? <span class="field-hint">(optional, pick any)</span></legend>
+        <div class="chips" id="enquiry-goals" role="group" aria-labelledby="enquiry-goals-label"></div>
+      </fieldset>
+      <button type="submit" class="btn-wa full">
+        <svg aria-hidden="true"><use href="#wa-icon"/></svg>
+        Continue on WhatsApp
+      </button>
+    </form>
+  </div>
 
 </div>
 <script>
@@ -1590,10 +1773,6 @@
       el.textContent = f ? f(v) : v;
     });
     const sb = CONFIG.starterBatch;
-    if (sb) {
-      document.getElementById('sb-cta').href =
-        'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Aditya, I want to join the ' + sb.name);
-    }
 
     // Announcement bar: dismissal is remembered per batch, so a new batch shows again.
     const bar = document.getElementById('announce');
@@ -1605,30 +1784,139 @@
     });
   })();
 
-  /* ── WhatsApp source tracking ──
-     Share links like aditya.fit/?src=ig and every general "chat with me" button
-     (marked data-wa="generic") opens WhatsApp with that source's message.
-     Unknown or missing src falls back to the generic message. Plan buttons keep
-     their own plan-specific messages. */
-  const WA_MESSAGES = {
-    generic: "Hi Aditya, I'm interested in your fitness coaching",
-    society: "Hi Aditya, I heard about you in my society and I'm interested in your fitness coaching",
-    ig: "Hi Aditya, I found you on Instagram and I'm interested in your fitness coaching",
-    li: "Hi Aditya, I found you on LinkedIn and I'm interested in your fitness coaching",
+  /* ── Saved intro (name + goals) ──
+     Stored in this browser only, so the pop-up and health form are prefilled next time. */
+  const GOALS = ['Fat loss', 'Muscle gain', 'Strength', 'General fitness', 'Flexibility & mobility'];
+  const INTRO_KEY = 'aditya-fit-intro';
+
+  function loadIntro() {
+    try {
+      const v = JSON.parse(localStorage.getItem(INTRO_KEY) || '{}');
+      return {
+        name: typeof v.name === 'string' ? v.name : '',
+        goals: Array.isArray(v.goals) ? v.goals.filter(g => GOALS.includes(g)) : [],
+      };
+    } catch (e) { return { name: '', goals: [] }; }
+  }
+
+  function saveIntro(patch) {
+    try { localStorage.setItem(INTRO_KEY, JSON.stringify(Object.assign(loadIntro(), patch))); } catch (e) {}
+    // Fill the health form's name on this page too, if it's still empty.
+    const parqName = document.getElementById('parq-name');
+    if (patch.name && parqName && !parqName.value.trim()) parqName.value = patch.name;
+  }
+
+  function openWhatsApp(message) {
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+  }
+
+  // Inline error helper: shows/hides the message and marks the field invalid.
+  function setError(input, errorEl, show) {
+    errorEl.hidden = !show;
+    if (show) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  /* ── Traffic source ──
+     Share links like aditya.fit/?src=ig add "(saw your Instagram post)" to the
+     enquiry message. Unknown or missing src adds nothing. Remembered for the visit. */
+  const SOURCES = {
+    society: 'society post',
+    ig: 'Instagram post',
+    li: 'LinkedIn post',
   };
 
-  (function applySource() {
-    let src = null;
+  function currentSource() {
     try {
-      src = new URLSearchParams(location.search).get('src');
-      if (src) src = src.toLowerCase();
-      // Remember the source for this visit, so it survives in-page navigation.
-      if (src && WA_MESSAGES[src]) sessionStorage.setItem('wa-src', src);
-      else src = sessionStorage.getItem('wa-src');
-    } catch (e) {}
-    const msg = WA_MESSAGES[src] || WA_MESSAGES.generic;
-    const href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
-    document.querySelectorAll('[data-wa="generic"]').forEach(a => { a.href = href; });
+      const src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+      if (SOURCES[src]) { sessionStorage.setItem('wa-src', src); return src; }
+      const saved = sessionStorage.getItem('wa-src');
+      return SOURCES[saved] ? saved : null;
+    } catch (e) { return null; }
+  }
+  const SOURCE = currentSource();
+
+  /* ── Enquiry pop-up ──
+     Every button with data-enquiry="{context}" opens this before WhatsApp.
+     data-enquiry="starterBatch" uses the batch name from CONFIG. */
+  (function enquiryModal() {
+    const modal = document.getElementById('enquiry');
+    const form = document.getElementById('enquiry-form');
+    const nameInput = document.getElementById('enquiry-name');
+    const nameError = document.getElementById('enquiry-name-error');
+    const chipsEl = document.getElementById('enquiry-goals');
+    let context = 'your coaching';
+    let lastFocus = null;
+
+    GOALS.forEach(goal => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.textContent = goal;
+      chip.dataset.goal = goal;
+      chip.setAttribute('aria-pressed', 'false');
+      chip.addEventListener('click', () => {
+        chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      });
+      chipsEl.appendChild(chip);
+    });
+    const chips = [...chipsEl.querySelectorAll('.chip')];
+
+    function contextFor(btn) {
+      const c = btn.dataset.enquiry;
+      if (c === 'starterBatch') return 'the ' + (CONFIG.starterBatch ? CONFIG.starterBatch.name : 'Starter Batch');
+      return c || 'your coaching';
+    }
+
+    function open(btn) {
+      context = contextFor(btn);
+      lastFocus = btn;
+      const saved = loadIntro();
+      nameInput.value = saved.name;
+      chips.forEach(ch => ch.setAttribute('aria-pressed', saved.goals.includes(ch.dataset.goal) ? 'true' : 'false'));
+      setError(nameInput, nameError, false);
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      nameInput.focus();
+    }
+
+    function close() {
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.querySelectorAll('[data-enquiry]').forEach(btn => {
+      btn.addEventListener('click', e => { e.preventDefault(); open(btn); });
+    });
+
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    modal.querySelector('[data-close]').addEventListener('click', close);
+
+    modal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      // Keep keyboard focus inside the pop-up.
+      const items = [...form.querySelectorAll('button, input')];
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    nameInput.addEventListener('input', () => { if (nameInput.value.trim()) setError(nameInput, nameError, false); });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      if (!name) { setError(nameInput, nameError, true); nameInput.focus(); return; }
+      const goals = chips.filter(ch => ch.getAttribute('aria-pressed') === 'true').map(ch => ch.dataset.goal);
+      saveIntro({ name, goals });
+      let msg = "Hi Aditya, I'm " + name + ". I'm interested in " + context +
+        (SOURCE ? ' (saw your ' + SOURCES[SOURCE] + ')' : '') + '.';
+      if (goals.length) msg += ' Goals: ' + goals.join(', ') + '.';
+      openWhatsApp(msg);
+      close();
+    });
   })();
 
   /* ── Testimonials ──
@@ -1661,29 +1949,47 @@
     document.getElementById('testimonials').hidden = false;
   }
 
-  /* ── Health check (PAR-Q style) → WhatsApp ── */
-  const parq = document.getElementById('parq');
-  parq.addEventListener('submit', e => {
-    e.preventDefault();
+  /* ── Health check (PAR-Q style) → WhatsApp ──
+     Name and consent are required; unanswered questions are left out of the message. */
+  (function healthForm() {
+    const parq = document.getElementById('parq');
+    const nameInput = document.getElementById('parq-name');
+    const nameError = document.getElementById('parq-name-error');
+    const consent = document.getElementById('parq-consent');
+    const consentError = document.getElementById('parq-consent-error');
     const result = document.getElementById('parq-result');
-    const lines = [];
-    let anyYes = false;
-    parq.querySelectorAll('fieldset').forEach((fs, i) => {
-      const picked = fs.querySelector('input:checked');
-      const answer = picked ? picked.value : '-';
-      if (answer === 'Yes') anyYes = true;
-      const q = fs.querySelector('legend').textContent.replace(/^\d+\.\s*/, '');
-      lines.push((i + 1) + '. ' + q + ' ' + answer);
+
+    nameInput.value = loadIntro().name;
+    nameInput.addEventListener('input', () => { if (nameInput.value.trim()) setError(nameInput, nameError, false); });
+    consent.addEventListener('change', () => { if (consent.checked) setError(consent, consentError, false); });
+
+    parq.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      setError(nameInput, nameError, !name);
+      setError(consent, consentError, !consent.checked);
+      if (!name) { nameInput.focus(); return; }
+      if (!consent.checked) { consent.focus(); return; }
+
+      saveIntro({ name });
+      const lines = [];
+      let anyYes = false;
+      parq.querySelectorAll('fieldset.parq-q').forEach(fs => {
+        const picked = fs.querySelector('input:checked');
+        if (!picked) return;
+        if (picked.value === 'Yes') anyYes = true;
+        lines.push(fs.querySelector('legend').textContent.trim() + ' ' + picked.value);
+      });
+
+      result.hidden = false;
+      result.classList.toggle('flag', anyYes);
+      result.textContent = anyYes
+        ? 'You answered "Yes" to at least one question. Please get clearance from your doctor before you start. Send me your answers anyway and I\'ll plan around it.'
+        : 'Thanks! Your answers are ready in WhatsApp. Just press send.';
+
+      openWhatsApp("Hi Aditya, I'm " + name + ". Here are my health form answers:\n\n" + lines.join('\n'));
     });
-    result.hidden = false;
-    result.classList.toggle('flag', anyYes);
-    result.textContent = anyYes
-      ? 'You answered "Yes" to at least one question. Please get clearance from your doctor before you start. Send me your answers anyway and I\'ll plan around it.'
-      : 'Thanks, all clear. Send me your answers and I\'ll help you get started.';
-    const msg = "Hi Aditya, here is my health check (before you start):\n\n" + lines.join('\n') +
-      (anyYes ? '\n\nI answered Yes to at least one question.' : '');
-    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-  });
+  })();
 
   document.querySelectorAll('.faq-q').forEach(btn => {
     btn.addEventListener('click', () => {
